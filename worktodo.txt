@@ -1,0 +1,533 @@
+# Project: HairTrack – Personal Hair Growth & Treatment Tracker
+
+Act as a Senior Flutter Developer and UI/UX Designer.
+
+I want to build a premium-quality personal application called **HairTrack** using Flutter.
+
+The most important development requirement is that we will follow a strict **UI-FIRST DEVELOPMENT APPROACH**.
+
+We will build and complete the entire frontend UI first, verify all screens and interactions, make necessary design changes, and only after my approval will we start backend integration using Supabase.
+
+# 1. Project Overview
+
+I am currently undergoing hair-loss treatment.
+
+I want a personal application where I can:
+
+- Store hair photographs weekly.
+- Maintain a chronological history of my hair condition.
+- Compare photographs from different dates.
+- Track treatment and medication history.
+- Record personal observations.
+- Maintain doctor visit records.
+- Generate PDF reports for doctor appointments.
+
+The main purpose is to make it easy to understand and visually review my hair progress over weeks and months.
+
+# 2. Technology Stack
+
+Frontend:
+- Flutter
+- Dart
+- GetX for state management and navigation.
+- Material 3.
+
+Backend (FUTURE PHASE ONLY):
+- Supabase Authentication.
+- Supabase PostgreSQL.
+- Supabase Storage.
+- Supabase Row Level Security.
+
+Important: Supabase integration must NOT begin during the UI development phase.
+
+# 3. STRICT DEVELOPMENT APPROACH
+
+We will divide development into two major stages.
+
+## STAGE 1: Complete Frontend UI
+
+During this stage:
+
+- Build every application screen.
+- Implement navigation.
+- Implement all UI interactions.
+- Use dummy data.
+- Use local in-memory data through GetX controllers.
+- Use local sample photographs or placeholder images.
+- Implement realistic loading, empty, success, and error states where appropriate.
+- Ensure the application works without any backend connection.
+
+Do not:
+- Configure Supabase.
+- Create database tables.
+- Configure authentication.
+- Create storage buckets.
+- Write API services.
+- Write repositories for backend integration.
+- Make HTTP requests.
+- Implement Supabase image uploads.
+- Add backend credentials or environment configuration.
+
+All features should work using local dummy data wherever practical.
+
+Keep the frontend architecture modular so that we can replace local data sources with Supabase repositories later without rewriting the UI.
+
+## STAGE 2: Supabase Integration (ONLY AFTER MY APPROVAL)
+
+This stage will begin only when I explicitly confirm that the complete UI is approved.
+
+Then we will implement:
+
+- Supabase project configuration.
+- Authentication.
+- PostgreSQL database.
+- Database migrations.
+- Storage buckets.
+- Image uploads.
+- Row Level Security.
+- Repository implementations.
+- Backend error handling.
+
+Do not proceed to Stage 2 automatically.
+
+# 4. Application Design Guidelines
+
+I want a modern, premium, minimal health-tracking application.
+
+Design direction:
+
+- Material 3.
+- Light theme.
+- White and very light grey backgrounds.
+- Soft green/teal accent colors.
+- Rounded cards.
+- Clean typography.
+- Consistent spacing.
+- Modern icons.
+- Subtle shadows.
+- Smooth transitions.
+- Responsive layouts.
+
+Avoid:
+- Excessive gradients.
+- Too many colors.
+- Overloaded screens.
+- Unnecessary animations.
+- Complicated layouts.
+
+The UI should look like a polished commercial health application.
+
+Use reusable widgets and consistent design tokens.
+
+# 5. Application Navigation
+
+Create a bottom navigation bar with five sections:
+
+1. Home
+2. Photos
+3. Compare
+4. Treatment
+5. Reports
+
+Use GetX for navigation and state management.
+
+Maintain appropriate navigation state when switching tabs.
+
+# 6. Complete Screen Requirements
+
+## A. Dashboard
+
+Build a visually appealing dashboard displaying:
+
+- Greeting message.
+- Total tracking duration.
+- Total photo sessions.
+- Latest photo session.
+- Treatment start date.
+- Next photo reminder.
+- Latest progress photographs.
+- Quick action to add weekly photographs.
+- Quick action to compare photographs.
+
+Use realistic dummy data.
+
+Include a meaningful empty state when no photo sessions exist.
+
+## B. Photo Tracking
+
+Build a complete photo session creation flow.
+
+Each session should support four photo categories:
+
+1. Crown
+2. Front
+3. Left
+4. Right
+
+UI functionality:
+
+- Select a date.
+- Select photographs from the gallery or use a camera preview.
+- Display image previews.
+- Replace selected images.
+- Remove selected images.
+- Add session notes.
+- Save the session locally in memory.
+
+For the UI-only phase, image selection can use image_picker and local image files.
+
+Do not upload anything to a server.
+
+Allow incomplete sessions. All four photographs must not be mandatory.
+
+Provide a polished photo session detail screen.
+
+## C. Photo Timeline
+
+Build a chronological timeline showing:
+
+- Session date.
+- Week number.
+- Photograph thumbnails.
+- Available photograph categories.
+- Session notes.
+
+Allow users to:
+
+- Open a session.
+- Edit a session.
+- Delete a session.
+- View photographs.
+- Navigate between sessions.
+
+Use dummy sessions initially.
+
+## D. Before-and-After Comparison
+
+This is one of the most important screens.
+
+Build three comparison modes.
+
+### 1. Side-by-side comparison
+
+- Select an older session.
+- Select a newer session.
+- Select a photo category.
+- Display both photographs.
+- Display their respective dates.
+
+### 2. Slider comparison
+
+Create a draggable divider between two photographs to reveal the before and after images.
+
+### 3. Timeline comparison
+
+Allow chronological browsing of photographs.
+
+Requirements:
+
+- Only compare photographs from the same category.
+- Maintain original image proportions.
+- Avoid stretching images.
+- Show helpful empty states when no comparison is possible.
+
+All comparison functionality must work with local sample images.
+
+## E. Treatment Management
+
+Build treatment management screens.
+
+Fields:
+
+- Treatment name.
+- Dosage.
+- Frequency.
+- Start date.
+- End date.
+- Doctor instructions.
+- Personal notes.
+
+Allow users to:
+
+- Add treatments.
+- Edit treatments.
+- View active treatments.
+- View completed treatments.
+- Delete treatments.
+
+Use local dummy data.
+
+## F. Medication History
+
+Build medication tracking screens.
+
+Display:
+
+- Medication name.
+- Date.
+- Taken or missed status.
+- Additional notes.
+
+Allow adding and editing medication logs.
+
+Create a clean chronological history.
+
+## G. Doctor Visits
+
+Build doctor appointment screens.
+
+Fields:
+
+- Appointment date.
+- Doctor name.
+- Observations.
+- Doctor instructions.
+- Next appointment date.
+- Additional notes.
+
+Allow adding, editing, viewing, and deleting appointments using local state.
+
+## H. Reports
+
+Build a reports section.
+
+Allow the user to select a date range and configure a report.
+
+The report should visually include:
+
+1. Report title.
+2. Tracking duration.
+3. Treatment history.
+4. Total photo sessions.
+5. Photographs grouped by date.
+6. Photograph categories.
+7. Session notes.
+8. Before-and-after comparisons.
+9. Medication history.
+10. Doctor visit history.
+
+Implement PDF generation using local data if practical during this stage.
+
+Provide:
+- PDF preview.
+- Share.
+- Save.
+- Print.
+
+Do not require backend integration for report generation.
+
+## I. Settings
+
+Create a settings screen with:
+
+- Profile information.
+- Tracking start date.
+- Weekly reminder preferences.
+- Theme preferences.
+- About application.
+- Privacy information.
+
+Reminder preferences can be saved locally during this stage.
+
+# 7. Flutter Architecture
+
+Use a clean, feature-based structure.
+
+Suggested structure:
+
+lib/
+  main.dart
+  app/
+    app.dart
+    routes/
+    bindings/
+    theme/
+  core/
+    constants/
+    utils/
+    widgets/
+    services/
+  data/
+    models/
+    local/
+    repositories/
+  features/
+    dashboard/
+      bindings/
+      controllers/
+      views/
+      widgets/
+    photo_tracking/
+      bindings/
+      controllers/
+      views/
+      widgets/
+    comparison/
+      bindings/
+      controllers/
+      views/
+      widgets/
+    treatment/
+      bindings/
+      controllers/
+      views/
+    medication/
+      bindings/
+      controllers/
+      views/
+    doctor_visits/
+      bindings/
+      controllers/
+      views/
+    reports/
+      bindings/
+      controllers/
+      views/
+    settings/
+      bindings/
+      controllers/
+      views/
+
+Architecture requirements:
+
+- Use GetX controllers.
+- Keep business logic outside UI widgets.
+- Use reusable components.
+- Create model classes for application entities.
+- Use local repositories or in-memory data sources.
+- Separate UI from data handling.
+- Avoid unnecessary abstractions.
+
+The architecture should allow us to replace local data sources with Supabase implementations in Stage 2.
+
+# 8. UI Packages
+
+Use appropriate Flutter packages, such as:
+
+- get
+- image_picker
+- intl
+- fl_chart
+- pdf
+- printing
+- path_provider
+- flutter_local_notifications
+
+Use only packages required by the current implementation.
+
+Do not add Supabase packages during Stage 1.
+
+# 9. Development Rules
+
+Follow these rules strictly:
+
+1. First inspect my existing Flutter project.
+2. Do not overwrite existing files without understanding them.
+3. Do not implement the entire application in one response.
+4. Work screen by screen.
+5. Build reusable widgets and design components.
+6. Use realistic dummy data.
+7. Every button and interactive element should perform its expected UI action.
+8. Do not create decorative buttons that do nothing.
+9. Handle loading, empty, and error states.
+10. Provide complete copy-paste-ready code.
+11. Mention the exact file paths for every change.
+12. Explain important implementation decisions.
+13. Run Flutter analysis and resolve compilation errors.
+14. Verify navigation and user interactions.
+15. Maintain consistent UI across all screens.
+
+# 10. Development Sequence
+
+Follow this sequence for Stage 1.
+
+### Phase 1: Foundation and Design System
+
+- Inspect the existing project.
+- Configure GetMaterialApp.
+- Set up the theme.
+- Create color constants.
+- Create typography styles.
+- Create spacing and radius constants.
+- Create reusable buttons, cards, inputs, and app bars.
+- Set up bottom navigation.
+
+### Phase 2: Dashboard
+
+- Build the dashboard UI.
+- Add dummy statistics.
+- Add latest session preview.
+- Add quick actions.
+- Add empty states.
+
+### Phase 3: Photo Tracking
+
+- Build session creation.
+- Build image selection.
+- Build image previews.
+- Build session details.
+- Implement local session storage.
+- Build photo timeline.
+
+### Phase 4: Comparison
+
+- Build session selectors.
+- Build side-by-side comparison.
+- Build draggable slider comparison.
+- Build timeline browsing.
+
+### Phase 5: Treatment and Medication
+
+- Build treatment screens.
+- Build medication history.
+- Build medication entry forms.
+
+### Phase 6: Doctor Visits
+
+- Build appointment listing.
+- Build appointment creation and editing.
+- Build appointment details.
+
+### Phase 7: Reports and Settings
+
+- Build report configuration.
+- Implement PDF generation.
+- Build settings.
+- Implement local reminder preferences.
+
+### Phase 8: UI Verification
+
+- Review every screen.
+- Check all navigation flows.
+- Check image selection and previews.
+- Verify all local interactions.
+- Fix visual inconsistencies.
+- Fix Flutter analyzer issues.
+- Test different screen sizes.
+
+At the end of each phase, summarize what was implemented and ask for my approval before proceeding.
+
+# 11. First Task: Start with Phase 1 ONLY
+
+For now, do not build the entire application.
+
+First:
+
+1. Inspect my existing Flutter project.
+2. Explain the recommended architecture.
+3. Explain the purpose of the folders.
+4. Identify the packages required.
+5. Set up the design system.
+6. Configure GetMaterialApp.
+7. Implement the theme.
+8. Implement the bottom navigation shell with five placeholder sections.
+
+Do not build dashboard functionality yet.
+
+Do not integrate Supabase.
+
+After Phase 1 is complete, show me the result and wait for my approval.
+
+**MOST IMPORTANT RULE: We will not start backend development until I explicitly approve the complete frontend UI.**
+
+Let's build HairTrack one phase at a time.

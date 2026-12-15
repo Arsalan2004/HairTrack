@@ -1,0 +1,98 @@
+import '../local/local_hair_track_store.dart';
+import '../models/auth_user_model.dart';
+
+/// Friendly exception thrown for local Stage 1 authentication errors.
+class AuthException implements Exception {
+  const AuthException(this.message);
+  final String message;
+}
+
+/// Abstract authentication contract ready for Stage 2 Supabase Auth swap.
+abstract class AuthRepository {
+  AuthUserModel? get currentUser;
+  Stream<AuthUserModel?> get authStateChanges;
+
+  Future<AuthUserModel> signIn({
+    required String email,
+    required String password,
+  });
+
+  Future<AuthUserModel> signUp({
+    required String name,
+    required String email,
+    required String password,
+  });
+
+  Future<AuthUserModel> signInWithDemo();
+
+  Future<void> signOut();
+}
+
+/// Stage 1 in-memory auth repository backed by [LocalHairTrackStore].
+class LocalAuthRepository implements AuthRepository {
+  LocalAuthRepository(this._store);
+
+  final LocalHairTrackStore _store;
+
+  @override
+  AuthUserModel? get currentUser => _store.currentUser.value;
+
+  @override
+  Stream<AuthUserModel?> get authStateChanges => _store.currentUser.stream;
+
+  @override
+  Future<AuthUserModel> signIn({
+    required String email,
+    required String password,
+  }) async {
+    final normalized = email.trim().toLowerCase();
+    final record = _store.registeredAccounts[normalized];
+    if (record == null || record.password != password) {
+      throw const AuthException(
+        'Invalid email or password. Try alex@hairtrack.app / password123 or create a new account.',
+      );
+    }
+    _store.currentUser.value = record.user;
+    _store.profile.value = _store.profile.value.copyWith(name: record.user.name);
+    return record.user;
+  }
+
+  @override
+  Future<AuthUserModel> signUp({
+    required String name,
+    required String email,
+    required String password,
+  }) async {
+    final normalized = email.trim().toLowerCase();
+    if (_store.registeredAccounts.containsKey(normalized)) {
+      throw const AuthException(
+        'An account with this email already exists.',
+      );
+    }
+
+    final cleanName = name.trim();
+    final newUser = AuthUserModel(
+      id: 'user_${DateTime.now().microsecondsSinceEpoch}',
+      name: cleanName,
+      email: normalized,
+      createdAt: DateTime.now(),
+    );
+    _store.registeredAccounts[normalized] = (user: newUser, password: password);
+    _store.currentUser.value = newUser;
+    _store.profile.value = _store.profile.value.copyWith(name: cleanName);
+    return newUser;
+  }
+
+  @override
+  Future<AuthUserModel> signInWithDemo() async {
+    final demo = _store.registeredAccounts['alex@hairtrack.app']!.user;
+    _store.currentUser.value = demo;
+    _store.profile.value = _store.profile.value.copyWith(name: demo.name);
+    return demo;
+  }
+
+  @override
+  Future<void> signOut() async {
+    _store.currentUser.value = null;
+  }
+}
