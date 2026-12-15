@@ -130,10 +130,7 @@ class _UpcomingFollowUpBanner extends StatelessWidget {
               color: palette.surface,
               borderRadius: AppRadius.mdAll,
             ),
-            child: Icon(
-              Icons.event_available_rounded,
-              color: palette.primary,
-            ),
+            child: Icon(Icons.event_available_rounded, color: palette.primary),
           ),
           const SizedBox(width: AppSpacing.sm),
           Expanded(
@@ -225,7 +222,10 @@ class _DoctorVisitCard extends StatelessWidget {
                   }
                 },
                 itemBuilder: (context) => [
-                  const PopupMenuItem(value: 'view', child: Text('View details')),
+                  const PopupMenuItem(
+                    value: 'view',
+                    child: Text('View details'),
+                  ),
                   const PopupMenuItem(
                     value: 'edit',
                     child: Text('Edit appointment'),

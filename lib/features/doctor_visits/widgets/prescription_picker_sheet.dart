@@ -67,10 +67,7 @@ class PrescriptionPickerSheet extends StatelessWidget {
                   color: palette.primaryContainer,
                   borderRadius: AppRadius.mdAll,
                 ),
-                child: Icon(
-                  Icons.camera_alt_outlined,
-                  color: palette.primary,
-                ),
+                child: Icon(Icons.camera_alt_outlined, color: palette.primary),
               ),
               title: const Text(
                 'Take Photo of Prescription',
@@ -121,10 +118,7 @@ class PrescriptionPickerSheet extends StatelessWidget {
                   color: palette.infoContainer,
                   borderRadius: AppRadius.mdAll,
                 ),
-                child: Icon(
-                  Icons.upload_file_outlined,
-                  color: palette.info,
-                ),
+                child: Icon(Icons.upload_file_outlined, color: palette.info),
               ),
               title: const Text(
                 'Browse PDF or Image File',

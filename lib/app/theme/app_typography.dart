@@ -88,17 +88,17 @@ abstract final class AppTypography {
   static TextTheme get textTheme => textThemeFor(HairTrackPalette.light);
 
   static TextTheme textThemeFor(HairTrackPalette palette) => TextTheme(
-        displaySmall: displaySmall.copyWith(color: palette.textPrimary),
-        headlineMedium: headlineMedium.copyWith(color: palette.textPrimary),
-        headlineSmall: headlineSmall.copyWith(color: palette.textPrimary),
-        titleLarge: titleLarge.copyWith(color: palette.textPrimary),
-        titleMedium: titleMedium.copyWith(color: palette.textPrimary),
-        titleSmall: titleSmall.copyWith(color: palette.textPrimary),
-        bodyLarge: bodyLarge.copyWith(color: palette.textPrimary),
-        bodyMedium: bodyMedium.copyWith(color: palette.textSecondary),
-        bodySmall: bodySmall.copyWith(color: palette.textSecondary),
-        labelLarge: labelLarge.copyWith(color: palette.textPrimary),
-        labelMedium: labelMedium.copyWith(color: palette.textSecondary),
-        labelSmall: labelSmall.copyWith(color: palette.textTertiary),
-      );
+    displaySmall: displaySmall.copyWith(color: palette.textPrimary),
+    headlineMedium: headlineMedium.copyWith(color: palette.textPrimary),
+    headlineSmall: headlineSmall.copyWith(color: palette.textPrimary),
+    titleLarge: titleLarge.copyWith(color: palette.textPrimary),
+    titleMedium: titleMedium.copyWith(color: palette.textPrimary),
+    titleSmall: titleSmall.copyWith(color: palette.textPrimary),
+    bodyLarge: bodyLarge.copyWith(color: palette.textPrimary),
+    bodyMedium: bodyMedium.copyWith(color: palette.textSecondary),
+    bodySmall: bodySmall.copyWith(color: palette.textSecondary),
+    labelLarge: labelLarge.copyWith(color: palette.textPrimary),
+    labelMedium: labelMedium.copyWith(color: palette.textSecondary),
+    labelSmall: labelSmall.copyWith(color: palette.textTertiary),
+  );
 }

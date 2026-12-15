@@ -43,7 +43,7 @@ class LoginController extends GetxController {
       );
       Get.offAllNamed<void>(AppRoutes.shell);
       return true;
-    } on AuthException catch (error) {
+    } on AuthFailure catch (error) {
       errorMessage.value = error.message;
       return false;
     } catch (_) {

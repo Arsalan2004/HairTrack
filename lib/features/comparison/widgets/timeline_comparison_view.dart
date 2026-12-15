@@ -122,8 +122,9 @@ class TimelineComparisonView extends StatelessWidget {
               ),
               IconButton(
                 tooltip: 'Newer session',
-                onPressed:
-                    safeIndex < sessions.length - 1 ? () => onStep(1) : null,
+                onPressed: safeIndex < sessions.length - 1
+                    ? () => onStep(1)
+                    : null,
                 icon: const Icon(Icons.chevron_right_rounded),
               ),
             ],

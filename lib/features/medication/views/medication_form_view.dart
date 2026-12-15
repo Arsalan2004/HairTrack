@@ -85,8 +85,8 @@ class MedicationFormView extends GetView<MedicationFormController> {
                               hintText: 'e.g. Oral Finasteride',
                               validator: (val) =>
                                   (val == null || val.trim().isEmpty)
-                                      ? 'Enter a medication name'
-                                      : null,
+                                  ? 'Enter a medication name'
+                                  : null,
                             ),
                             if (controller.suggestedMedications.isNotEmpty) ...[
                               const SizedBox(height: AppSpacing.sm),
@@ -185,7 +185,7 @@ class MedicationFormView extends GetView<MedicationFormController> {
                                             Icon(
                                               isTaken
                                                   ? Icons
-                                                      .check_circle_outline_rounded
+                                                        .check_circle_outline_rounded
                                                   : Icons.highlight_off_rounded,
                                               size: 18,
                                               color: isSelected
@@ -197,10 +197,10 @@ class MedicationFormView extends GetView<MedicationFormController> {
                                               item.label,
                                               style: AppTypography.labelLarge
                                                   .copyWith(
-                                                color: isSelected
-                                                    ? activeFg
-                                                    : palette.textSecondary,
-                                              ),
+                                                    color: isSelected
+                                                        ? activeFg
+                                                        : palette.textSecondary,
+                                                  ),
                                             ),
                                           ],
                                         ),

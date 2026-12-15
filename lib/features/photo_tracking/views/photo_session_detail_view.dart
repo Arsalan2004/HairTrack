@@ -90,8 +90,9 @@ class PhotoSessionDetailView extends GetView<PhotoSessionDetailController> {
       child: Row(
         children: [
           TextButton.icon(
-            onPressed:
-                controller.canGoNewer ? controller.goToNewerSession : null,
+            onPressed: controller.canGoNewer
+                ? controller.goToNewerSession
+                : null,
             icon: const Icon(Icons.chevron_left_rounded, size: 18),
             label: const Text('Newer'),
           ),
@@ -103,8 +104,9 @@ class PhotoSessionDetailView extends GetView<PhotoSessionDetailController> {
             ),
           ),
           TextButton.icon(
-            onPressed:
-                controller.canGoOlder ? controller.goToOlderSession : null,
+            onPressed: controller.canGoOlder
+                ? controller.goToOlderSession
+                : null,
             icon: const Icon(Icons.chevron_right_rounded, size: 18),
             iconAlignment: IconAlignment.end,
             label: const Text('Older'),
@@ -240,10 +242,8 @@ class PhotoSessionDetailView extends GetView<PhotoSessionDetailController> {
     final available = session.availableCategories;
     final items = available
         .map(
-          (cat) => ViewerPhotoItem(
-            category: cat,
-            imagePath: session.photos[cat]!,
-          ),
+          (cat) =>
+              ViewerPhotoItem(category: cat, imagePath: session.photos[cat]!),
         )
         .toList();
     final initialIndex = available.indexOf(tappedCategory);

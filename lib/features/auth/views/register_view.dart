@@ -84,7 +84,8 @@ class RegisterView extends GetView<RegisterController> {
                                 if (text.isEmpty) {
                                   return 'Enter your email address';
                                 }
-                                if (!text.contains('@') || !text.contains('.')) {
+                                if (!text.contains('@') ||
+                                    !text.contains('.')) {
                                   return 'Enter a valid email address';
                                 }
                                 return null;
@@ -133,10 +134,9 @@ class RegisterView extends GetView<RegisterController> {
                                 size: 18,
                               ),
                               suffixIcon: IconButton(
-                                tooltip:
-                                    controller.obscureConfirmPassword.value
-                                        ? 'Show confirm password'
-                                        : 'Hide confirm password',
+                                tooltip: controller.obscureConfirmPassword.value
+                                    ? 'Show confirm password'
+                                    : 'Hide confirm password',
                                 icon: Icon(
                                   controller.obscureConfirmPassword.value
                                       ? Icons.visibility_outlined

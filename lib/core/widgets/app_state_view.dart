@@ -16,20 +16,20 @@ class AppStateView extends StatelessWidget {
     this.onAction,
     this.iconColor,
     this.iconBackground,
-  })  : _isLoading = false,
-        _isError = false;
+  }) : _isLoading = false,
+       _isError = false;
 
   const AppStateView.loading({
     super.key,
     this.title = 'Loading',
     this.message = 'Preparing your records...',
-  })  : icon = Icons.hourglass_top_rounded,
-        actionLabel = null,
-        onAction = null,
-        iconColor = null,
-        iconBackground = null,
-        _isLoading = true,
-        _isError = false;
+  }) : icon = Icons.hourglass_top_rounded,
+       actionLabel = null,
+       onAction = null,
+       iconColor = null,
+       iconBackground = null,
+       _isLoading = true,
+       _isError = false;
 
   const AppStateView.error({
     super.key,
@@ -37,11 +37,11 @@ class AppStateView extends StatelessWidget {
     required this.message,
     this.actionLabel = 'Try Again',
     this.onAction,
-  })  : icon = Icons.error_outline_rounded,
-        iconColor = null,
-        iconBackground = null,
-        _isLoading = false,
-        _isError = true;
+  }) : icon = Icons.error_outline_rounded,
+       iconColor = null,
+       iconBackground = null,
+       _isLoading = false,
+       _isError = true;
 
   final IconData icon;
   final String title;
@@ -56,9 +56,10 @@ class AppStateView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
-    final resolvedIconColor = iconColor ??
-        (_isError ? palette.error : palette.primary);
-    final resolvedIconBg = iconBackground ??
+    final resolvedIconColor =
+        iconColor ?? (_isError ? palette.error : palette.primary);
+    final resolvedIconBg =
+        iconBackground ??
         (_isError ? palette.errorContainer : palette.primaryContainer);
 
     return Center(

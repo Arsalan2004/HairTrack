@@ -110,8 +110,8 @@ class SettingsView extends GetView<SettingsController> {
                               hintText: 'Your name for greetings & reports',
                               validator: (val) =>
                                   (val == null || val.trim().isEmpty)
-                                      ? 'Enter your display name'
-                                      : null,
+                                  ? 'Enter your display name'
+                                  : null,
                             ),
                             const SizedBox(height: AppSpacing.md),
                             AppTextField(
@@ -211,12 +211,12 @@ class SettingsView extends GetView<SettingsController> {
                   color: palette.primaryContainer,
                   borderRadius: AppRadius.smAll,
                 ),
-                child: Icon(
-                  Icons.access_time_rounded,
-                  color: palette.primary,
-                ),
+                child: Icon(Icons.access_time_rounded, color: palette.primary),
               ),
-              title: const Text('Reminder Time', style: AppTypography.titleSmall),
+              title: const Text(
+                'Reminder Time',
+                style: AppTypography.titleSmall,
+              ),
               subtitle: Text(
                 controller.formattedTime(context),
                 style: AppTypography.bodyMedium,
@@ -320,10 +320,7 @@ class SettingsView extends GetView<SettingsController> {
           const Divider(),
           ListTile(
             contentPadding: EdgeInsets.zero,
-            leading: Icon(
-              Icons.verified_user_outlined,
-              color: palette.primary,
-            ),
+            leading: Icon(Icons.verified_user_outlined, color: palette.primary),
             title: const Text(
               'Privacy Information',
               style: AppTypography.titleSmall,

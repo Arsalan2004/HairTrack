@@ -6,7 +6,12 @@ abstract class PhotoSessionRepository {
   Future<List<PhotoSessionModel>> fetchSessions();
   Future<PhotoSessionModel> saveSession(PhotoSessionModel session);
   Future<void> deleteSession(String sessionId);
-  DateTime get treatmentStartDate;
+
+  /// Start of the user's treatment, used to work out a session's week number.
+  ///
+  /// Async because the Supabase version reads it from the `profiles` table.
+  Future<DateTime> fetchTreatmentStartDate();
+
   Stream<void> get changes;
 }
 
@@ -17,7 +22,8 @@ class LocalPhotoSessionRepository implements PhotoSessionRepository {
   final LocalHairTrackStore _store;
 
   @override
-  DateTime get treatmentStartDate => _store.profile.value.treatmentStartDate;
+  Future<DateTime> fetchTreatmentStartDate() async =>
+      _store.profile.value.treatmentStartDate;
 
   @override
   Stream<void> get changes => _store.sessions.stream.map((_) {});

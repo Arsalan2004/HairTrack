@@ -64,8 +64,10 @@ class DoctorVisitDetailView extends GetView<DoctorVisitDetailController> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(item.doctorName,
-                              style: AppTypography.headlineSmall),
+                          Text(
+                            item.doctorName,
+                            style: AppTypography.headlineSmall,
+                          ),
                           const SizedBox(height: AppSpacing.md),
                           _VisitFieldRow(
                             label: 'Visit Date',
@@ -133,10 +135,7 @@ class DoctorVisitDetailView extends GetView<DoctorVisitDetailController> {
 }
 
 class _VisitFieldRow extends StatelessWidget {
-  const _VisitFieldRow({
-    required this.label,
-    required this.value,
-  });
+  const _VisitFieldRow({required this.label, required this.value});
 
   final String label;
   final String value;

@@ -24,7 +24,10 @@ class LocalHairTrackStore {
       email: 'alex@hairtrack.app',
       createdAt: today.subtract(const Duration(days: 84)),
     );
-    registeredAccounts[demoUser.email] = (user: demoUser, password: 'password123');
+    registeredAccounts[demoUser.email] = (
+      user: demoUser,
+      password: 'password123',
+    );
     if (seedSignedInUser) {
       currentUser.value = demoUser;
     }
@@ -45,8 +48,8 @@ class LocalHairTrackStore {
   }
 
   final Rxn<AuthUserModel> currentUser = Rxn<AuthUserModel>();
-  final Map<String, ({AuthUserModel user, String password})> registeredAccounts =
-      {};
+  final Map<String, ({AuthUserModel user, String password})>
+  registeredAccounts = {};
 
   late final Rx<UserProfileModel> profile;
   final RxList<PhotoSessionModel> sessions = <PhotoSessionModel>[].obs;
@@ -204,8 +207,7 @@ class LocalHairTrackStore {
         doctorInstructions:
             'Begin daily Finasteride 1 mg and topical Minoxidil 5% foam. Use Ketoconazole 2% shampoo for 8 weeks.',
         nextAppointmentDate: today.subtract(const Duration(days: 14)),
-        notes:
-            'Reviewed realistic 3–6 month timeline for early density gains.',
+        notes: 'Reviewed realistic 3–6 month timeline for early density gains.',
       ),
     ];
   }

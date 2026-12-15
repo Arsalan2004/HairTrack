@@ -66,16 +66,16 @@ class TreatmentController extends GetxController {
       treatments.where((t) => !t.isActiveAt()).toList();
 
   List<TreatmentModel> get filteredTreatments => switch (filter.value) {
-        TreatmentFilter.active => activeTreatments,
-        TreatmentFilter.completed => completedTreatments,
-        TreatmentFilter.all => treatments.toList(),
-      };
+    TreatmentFilter.active => activeTreatments,
+    TreatmentFilter.completed => completedTreatments,
+    TreatmentFilter.all => treatments.toList(),
+  };
 
   int countForFilter(TreatmentFilter item) => switch (item) {
-        TreatmentFilter.active => activeTreatments.length,
-        TreatmentFilter.completed => completedTreatments.length,
-        TreatmentFilter.all => treatments.length,
-      };
+    TreatmentFilter.active => activeTreatments.length,
+    TreatmentFilter.completed => completedTreatments.length,
+    TreatmentFilter.all => treatments.length,
+  };
 
   Future<void> loadTreatments({bool silent = false}) async {
     if (!silent) {
@@ -115,8 +115,11 @@ class TreatmentController extends GetxController {
 
   Future<void> markCompleted(TreatmentModel treatment) async {
     final now = DateTime.now();
-    final yesterday = DateTime(now.year, now.month, now.day)
-        .subtract(const Duration(days: 1));
+    final yesterday = DateTime(
+      now.year,
+      now.month,
+      now.day,
+    ).subtract(const Duration(days: 1));
     final end = yesterday.isBefore(treatment.startDate)
         ? treatment.startDate
         : yesterday;

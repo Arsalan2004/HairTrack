@@ -9,10 +9,7 @@ import '../../../data/repositories/treatment_repository.dart';
 
 /// Displays full details for a single treatment and syncs with edits.
 class TreatmentDetailController extends GetxController {
-  TreatmentDetailController(
-    this._repository, {
-    required this.initialTreatment,
-  });
+  TreatmentDetailController(this._repository, {required this.initialTreatment});
 
   final TreatmentRepository _repository;
   final TreatmentModel initialTreatment;
@@ -49,10 +46,14 @@ class TreatmentDetailController extends GetxController {
     final current = treatment.value;
     if (current == null) return;
     final now = DateTime.now();
-    final yesterday = DateTime(now.year, now.month, now.day)
-        .subtract(const Duration(days: 1));
-    final end =
-        yesterday.isBefore(current.startDate) ? current.startDate : yesterday;
+    final yesterday = DateTime(
+      now.year,
+      now.month,
+      now.day,
+    ).subtract(const Duration(days: 1));
+    final end = yesterday.isBefore(current.startDate)
+        ? current.startDate
+        : yesterday;
     final updated = current.copyWith(endDate: end);
     await _repository.saveTreatment(updated);
     treatment.value = updated;

@@ -10,10 +10,7 @@ import '../models/report_models.dart';
 
 /// Live on-screen preview displaying all configured HairTrack report sections.
 class ReportVisualPreview extends StatelessWidget {
-  const ReportVisualPreview({
-    super.key,
-    required this.bundle,
-  });
+  const ReportVisualPreview({super.key, required this.bundle});
 
   final ReportDataBundle bundle;
 
@@ -129,7 +126,9 @@ class ReportVisualPreview extends StatelessWidget {
               'Photographs Grouped by Date (${bundle.sessions.length} Sessions)',
             ),
             if (bundle.sessions.isEmpty)
-              const _EmptyNotice('No photo sessions in the selected date range.')
+              const _EmptyNotice(
+                'No photo sessions in the selected date range.',
+              )
             else
               ...bundle.sessions.map((session) {
                 final categories = session.availableCategories;
@@ -271,7 +270,9 @@ class ReportVisualPreview extends StatelessWidget {
               '${bundle.missedMedicationsCount} missed)',
             ),
             if (bundle.medicationLogs.isEmpty)
-              const _EmptyNotice('No medication logs in the selected date range.')
+              const _EmptyNotice(
+                'No medication logs in the selected date range.',
+              )
             else
               ...bundle.medicationLogs.map(
                 (log) => Padding(
@@ -348,10 +349,7 @@ class ReportVisualPreview extends StatelessWidget {
 }
 
 class _HeaderMetric extends StatelessWidget {
-  const _HeaderMetric({
-    required this.label,
-    required this.value,
-  });
+  const _HeaderMetric({required this.label, required this.value});
 
   final String label;
   final String value;
@@ -391,7 +389,9 @@ class _SectionHeading extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: AppSpacing.xs),
       child: Text(
         title,
-        style: AppTypography.titleMedium.copyWith(color: context.palette.primary),
+        style: AppTypography.titleMedium.copyWith(
+          color: context.palette.primary,
+        ),
       ),
     );
   }
@@ -415,10 +415,7 @@ class _EmptyNotice extends StatelessWidget {
 }
 
 class _MiniCompareTile extends StatelessWidget {
-  const _MiniCompareTile({
-    required this.caption,
-    required this.path,
-  });
+  const _MiniCompareTile({required this.caption, required this.path});
 
   final String caption;
   final String path;

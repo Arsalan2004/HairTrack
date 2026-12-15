@@ -164,9 +164,7 @@ class _ComparisonPane extends StatelessWidget {
         const SizedBox(height: 4),
         Text(
           DateFormatter.formatMedium(session.date),
-          style: AppTypography.bodySmall.copyWith(
-            color: palette.textSecondary,
-          ),
+          style: AppTypography.bodySmall.copyWith(color: palette.textSecondary),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),

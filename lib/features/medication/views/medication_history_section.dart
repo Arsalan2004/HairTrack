@@ -279,9 +279,7 @@ class _MedicationLogCard extends StatelessWidget {
                   const PopupMenuItem(value: 'edit', child: Text('Edit log')),
                   PopupMenuItem(
                     value: 'toggle',
-                    child: Text(
-                      isTaken ? 'Mark as Missed' : 'Mark as Taken',
-                    ),
+                    child: Text(isTaken ? 'Mark as Missed' : 'Mark as Taken'),
                   ),
                   PopupMenuItem(
                     value: 'delete',

@@ -7,14 +7,12 @@ import 'app_typography.dart';
 /// Material 3 Light and Dark theme configurations for HairTrack.
 abstract final class AppTheme {
   static ThemeData get light => _buildTheme(
-        brightness: Brightness.light,
-        palette: HairTrackPalette.light,
-      );
+    brightness: Brightness.light,
+    palette: HairTrackPalette.light,
+  );
 
-  static ThemeData get dark => _buildTheme(
-        brightness: Brightness.dark,
-        palette: HairTrackPalette.dark,
-      );
+  static ThemeData get dark =>
+      _buildTheme(brightness: Brightness.dark, palette: HairTrackPalette.dark);
 
   static ThemeData _buildTheme({
     required Brightness brightness,
@@ -86,7 +84,9 @@ abstract final class AppTheme {
         backgroundColor: palette.surface,
         surfaceTintColor: Colors.transparent,
         shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.xl)),
+          borderRadius: BorderRadius.vertical(
+            top: Radius.circular(AppRadius.xl),
+          ),
         ),
       ),
       popupMenuTheme: PopupMenuThemeData(
@@ -143,8 +143,12 @@ abstract final class AppTheme {
           horizontal: AppSpacing.md,
           vertical: AppSpacing.sm + 2,
         ),
-        hintStyle: AppTypography.bodyMedium.copyWith(color: palette.textTertiary),
-        labelStyle: AppTypography.bodyMedium.copyWith(color: palette.textSecondary),
+        hintStyle: AppTypography.bodyMedium.copyWith(
+          color: palette.textTertiary,
+        ),
+        labelStyle: AppTypography.bodyMedium.copyWith(
+          color: palette.textSecondary,
+        ),
         border: OutlineInputBorder(
           borderRadius: AppRadius.mdAll,
           borderSide: BorderSide(color: palette.border),

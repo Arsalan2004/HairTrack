@@ -1,9 +1,13 @@
+import '../../core/utils/id_generator.dart';
 import '../local/local_hair_track_store.dart';
 import '../models/auth_user_model.dart';
 
-/// Friendly exception thrown for local Stage 1 authentication errors.
-class AuthException implements Exception {
-  const AuthException(this.message);
+/// User-facing authentication error thrown by any [AuthRepository].
+///
+/// Named `AuthFailure` (not `AuthException`) so it does not clash with
+/// `AuthException` from `supabase_flutter`.
+class AuthFailure implements Exception {
+  const AuthFailure(this.message);
   final String message;
 }
 
@@ -48,12 +52,14 @@ class LocalAuthRepository implements AuthRepository {
     final normalized = email.trim().toLowerCase();
     final record = _store.registeredAccounts[normalized];
     if (record == null || record.password != password) {
-      throw const AuthException(
+      throw const AuthFailure(
         'Invalid email or password. Try alex@hairtrack.app / password123 or create a new account.',
       );
     }
     _store.currentUser.value = record.user;
-    _store.profile.value = _store.profile.value.copyWith(name: record.user.name);
+    _store.profile.value = _store.profile.value.copyWith(
+      name: record.user.name,
+    );
     return record.user;
   }
 
@@ -65,14 +71,12 @@ class LocalAuthRepository implements AuthRepository {
   }) async {
     final normalized = email.trim().toLowerCase();
     if (_store.registeredAccounts.containsKey(normalized)) {
-      throw const AuthException(
-        'An account with this email already exists.',
-      );
+      throw const AuthFailure('An account with this email already exists.');
     }
 
     final cleanName = name.trim();
     final newUser = AuthUserModel(
-      id: 'user_${DateTime.now().microsecondsSinceEpoch}',
+      id: IdGenerator.newId(),
       name: cleanName,
       email: normalized,
       createdAt: DateTime.now(),

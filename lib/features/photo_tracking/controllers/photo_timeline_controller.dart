@@ -67,9 +67,7 @@ class PhotoTimelineController extends GetxController {
 
   Future<void> deleteSession(String sessionId) async {
     await _repository.deleteSession(sessionId);
-    AppFeedback.showMessage(
-      'Photo session removed from your local timeline.',
-    );
+    AppFeedback.showMessage('Photo session removed from your local timeline.');
   }
 
   void openSettings() {

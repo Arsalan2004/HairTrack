@@ -62,9 +62,7 @@ class ShellView extends GetView<ShellController> {
         ),
         bottomNavigationBar: DecoratedBox(
           decoration: BoxDecoration(
-            border: Border(
-              top: BorderSide(color: palette.divider),
-            ),
+            border: Border(top: BorderSide(color: palette.divider)),
           ),
           child: NavigationBar(
             selectedIndex: controller.currentIndex.value,

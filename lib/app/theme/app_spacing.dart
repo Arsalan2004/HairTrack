@@ -39,18 +39,10 @@ abstract final class AppRadius {
 /// Subtle elevation shadows for cards and floating elements.
 abstract final class AppShadows {
   static const List<BoxShadow> card = [
-    BoxShadow(
-      color: Color(0x0A102420),
-      blurRadius: 16,
-      offset: Offset(0, 4),
-    ),
+    BoxShadow(color: Color(0x0A102420), blurRadius: 16, offset: Offset(0, 4)),
   ];
 
   static const List<BoxShadow> soft = [
-    BoxShadow(
-      color: Color(0x07102420),
-      blurRadius: 8,
-      offset: Offset(0, 2),
-    ),
+    BoxShadow(color: Color(0x07102420), blurRadius: 8, offset: Offset(0, 2)),
   ];
 }

@@ -56,9 +56,7 @@ class ReportPdfGenerator {
         header: (context) => _buildPageHeader(bundle, context.pageNumber),
         footer: (context) => _buildPageFooter(context),
         build: (context) {
-          final widgets = <pw.Widget>[
-            _buildSummaryBlock(bundle),
-          ];
+          final widgets = <pw.Widget>[_buildSummaryBlock(bundle)];
 
           if (bundle.config.includeTreatments) {
             widgets.addAll(_buildTreatmentSection(bundle));
@@ -126,10 +124,7 @@ class ReportPdfGenerator {
                 'Patient: ${bundle.profile.name}  |  '
                 '${DateFormatter.formatMedium(bundle.config.startDate)} - '
                 '${DateFormatter.formatMedium(bundle.config.endDate)}',
-                style: const pw.TextStyle(
-                  fontSize: 9,
-                  color: _textSecondary,
-                ),
+                style: const pw.TextStyle(fontSize: 9, color: _textSecondary),
               ),
             ],
           ),
@@ -258,10 +253,7 @@ class ReportPdfGenerator {
                     ),
                     pw.Text(
                       t.isActiveAt() ? 'Active' : 'Completed',
-                      style: const pw.TextStyle(
-                        fontSize: 9,
-                        color: _primary,
-                      ),
+                      style: const pw.TextStyle(fontSize: 9, color: _primary),
                     ),
                   ],
                 ),
@@ -297,7 +289,9 @@ class ReportPdfGenerator {
   ) {
     final sessions = bundle.sessions;
     return [
-      _sectionHeading('Photographs Grouped by Date (${sessions.length} Sessions)'),
+      _sectionHeading(
+        'Photographs Grouped by Date (${sessions.length} Sessions)',
+      ),
       if (sessions.isEmpty)
         pw.Text(
           'No photo sessions in the selected date range.',
@@ -578,10 +572,7 @@ class ReportPdfGenerator {
                   pw.SizedBox(height: 3),
                   pw.Text(
                     'Next appointment: ${DateFormatter.formatMedium(visit.nextAppointmentDate!)}',
-                    style: const pw.TextStyle(
-                      fontSize: 9,
-                      color: _primary,
-                    ),
+                    style: const pw.TextStyle(fontSize: 9, color: _primary),
                   ),
                 ],
               ],

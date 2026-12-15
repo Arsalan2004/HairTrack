@@ -4,13 +4,11 @@ import 'package:get/get.dart';
 import '../../../core/utils/app_feedback.dart';
 import '../../../data/models/treatment_model.dart';
 import '../../../data/repositories/treatment_repository.dart';
+import '../../../core/utils/id_generator.dart';
 
 /// Handles adding or editing a treatment plan locally in memory.
 class TreatmentFormController extends GetxController {
-  TreatmentFormController(
-    this._repository, {
-    this.initialTreatment,
-  });
+  TreatmentFormController(this._repository, {this.initialTreatment});
 
   final TreatmentRepository _repository;
   final TreatmentModel? initialTreatment;
@@ -39,12 +37,15 @@ class TreatmentFormController extends GetxController {
 
     nameController = TextEditingController(text: existing?.name ?? '');
     dosageController = TextEditingController(text: existing?.dosage ?? '');
-    frequencyController =
-        TextEditingController(text: existing?.frequency ?? '');
-    instructionsController =
-        TextEditingController(text: existing?.doctorInstructions ?? '');
-    notesController =
-        TextEditingController(text: existing?.personalNotes ?? '');
+    frequencyController = TextEditingController(
+      text: existing?.frequency ?? '',
+    );
+    instructionsController = TextEditingController(
+      text: existing?.doctorInstructions ?? '',
+    );
+    notesController = TextEditingController(
+      text: existing?.personalNotes ?? '',
+    );
 
     startDate = (existing?.startDate ?? today).obs;
     endDate = Rxn<DateTime>(existing?.endDate);
@@ -100,8 +101,7 @@ class TreatmentFormController extends GetxController {
     isSaving.value = true;
     try {
       final model = TreatmentModel(
-        id: initialTreatment?.id ??
-            'tr_${DateTime.now().microsecondsSinceEpoch}',
+        id: initialTreatment?.id ?? IdGenerator.newId(),
         name: nameController.text.trim(),
         dosage: dosageController.text.trim(),
         frequency: frequencyController.text.trim(),

@@ -163,7 +163,7 @@ class _TreatmentCard extends StatelessWidget {
     final dateRange = treatment.endDate == null
         ? 'Started ${DateFormatter.formatMedium(treatment.startDate)} · Ongoing'
         : '${DateFormatter.formatMedium(treatment.startDate)} – '
-            '${DateFormatter.formatMedium(treatment.endDate!)}';
+              '${DateFormatter.formatMedium(treatment.endDate!)}';
 
     return AppCard(
       onTap: onTap,
@@ -279,10 +279,7 @@ class _TreatmentCard extends StatelessWidget {
 }
 
 class _InfoChip extends StatelessWidget {
-  const _InfoChip({
-    required this.icon,
-    required this.label,
-  });
+  const _InfoChip({required this.icon, required this.label});
 
   final IconData icon;
   final String label;

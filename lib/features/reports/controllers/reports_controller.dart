@@ -79,8 +79,9 @@ class ReportsController extends GetxController {
 
     titleController.addListener(() {
       final trimmed = titleController.text.trim();
-      reportTitle.value =
-          trimmed.isEmpty ? 'HairTrack Progress Report' : trimmed;
+      reportTitle.value = trimmed.isEmpty
+          ? 'HairTrack Progress Report'
+          : trimmed;
     });
 
     loadReportData(applyAllTimeDates: true);
@@ -134,8 +135,7 @@ class ReportsController extends GetxController {
       }
     } catch (_) {
       if (isClosed) return;
-      errorMessage.value =
-          'Could not compile report data. Please try again.';
+      errorMessage.value = 'Could not compile report data. Please try again.';
     } finally {
       if (!isClosed) {
         isLoading.value = false;
@@ -173,7 +173,8 @@ class ReportsController extends GetxController {
     final today = DateTime(now.year, now.month, now.day);
     switch (value) {
       case ReportRangePreset.allTime:
-        final profileStart = _profile.value?.treatmentStartDate ??
+        final profileStart =
+            _profile.value?.treatmentStartDate ??
             today.subtract(const Duration(days: 84));
         startDate.value = DateTime(
           profileStart.year,
@@ -199,10 +200,9 @@ class ReportsController extends GetxController {
     final start = startDate.value;
     final end = endDate.value;
 
-    final filteredSessions = _sessions
-        .where((s) => _inRange(s.date, start, end))
-        .toList()
-      ..sort((a, b) => b.date.compareTo(a.date));
+    final filteredSessions =
+        _sessions.where((s) => _inRange(s.date, start, end)).toList()
+          ..sort((a, b) => b.date.compareTo(a.date));
 
     final chronologicalSessions = List<PhotoSessionModel>.from(filteredSessions)
       ..sort((a, b) => a.date.compareTo(b.date));
@@ -224,22 +224,26 @@ class ReportsController extends GetxController {
     }
 
     final filteredTreatments = _treatments.where((t) {
-      final tStart = DateTime(t.startDate.year, t.startDate.month, t.startDate.day);
+      final tStart = DateTime(
+        t.startDate.year,
+        t.startDate.month,
+        t.startDate.day,
+      );
       final tEnd = t.endDate == null
           ? DateTime(2100)
           : DateTime(t.endDate!.year, t.endDate!.month, t.endDate!.day);
       return !tStart.isAfter(end) && !tEnd.isBefore(start);
     }).toList();
 
-    final filteredLogs = _medicationLogs
-        .where((l) => _inRange(l.date, start, end))
-        .toList()
-      ..sort((a, b) => b.date.compareTo(a.date));
+    final filteredLogs =
+        _medicationLogs.where((l) => _inRange(l.date, start, end)).toList()
+          ..sort((a, b) => b.date.compareTo(a.date));
 
-    final filteredVisits = _doctorVisits
-        .where((v) => _inRange(v.appointmentDate, start, end))
-        .toList()
-      ..sort((a, b) => b.appointmentDate.compareTo(a.appointmentDate));
+    final filteredVisits =
+        _doctorVisits
+            .where((v) => _inRange(v.appointmentDate, start, end))
+            .toList()
+          ..sort((a, b) => b.appointmentDate.compareTo(a.appointmentDate));
 
     final config = ReportConfigModel(
       title: reportTitle.value,
@@ -256,8 +260,9 @@ class ReportsController extends GetxController {
     return ReportDataBundle(
       config: config,
       profile: profile,
-      trackingDurationLabel:
-          DateFormatter.formatTrackingDuration(profile.treatmentStartDate),
+      trackingDurationLabel: DateFormatter.formatTrackingDuration(
+        profile.treatmentStartDate,
+      ),
       elapsedDays: DateFormatter.elapsedDays(profile.treatmentStartDate),
       sessions: filteredSessions,
       comparisons: comparisons,

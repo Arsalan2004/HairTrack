@@ -12,9 +12,14 @@ class HairTrackApp extends StatelessWidget {
   const HairTrackApp({
     super.key,
     this.initialRoute = AppRoutes.login,
+    this.initialBinding,
   });
 
   final String initialRoute;
+
+  /// Root dependency binding. Defaults to the local in-memory [InitialBinding]
+  /// (used by tests); `main.dart` passes the Supabase binding from Stage 2.
+  final Bindings? initialBinding;
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +29,7 @@ class HairTrackApp extends StatelessWidget {
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: ThemeMode.light,
-      initialBinding: InitialBinding(),
+      initialBinding: initialBinding ?? InitialBinding(),
       initialRoute: initialRoute,
       getPages: AppPages.pages,
       defaultTransition: Transition.cupertino,

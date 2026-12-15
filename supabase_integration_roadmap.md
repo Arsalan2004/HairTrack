@@ -1,0 +1,112 @@
+# HairTrack – Supabase Integration Roadmap (Revised)
+
+> Companion to [`supabase_integration_plan.md`](supabase_integration_plan.md). That file holds the detailed schema, RLS and storage design, which still apply. This file changes the **order of work** and adds what the original plan missed, based on a review of the Stage 1 code.
+
+**Status legend:** ⬜ not started · 🟨 in progress · ✅ done
+
+---
+
+## 1. Baseline (before Stage 2)
+
+- `flutter analyze`: no issues. `flutter test`: 19/19 passing.
+- 7 abstract repositories in `lib/data/repositories/`, each with a `Local*` version backed by `LocalHairTrackStore`.
+- Every feature binding registers its repository only if one is not already registered (`if (!Get.isRegistered<X>())`). Registering the Supabase repositories in the root binding therefore replaces the local ones everywhere without touching the feature bindings.
+- Controllers refresh by listening to each repository's `Stream<void> changes` and fetching again.
+
+---
+
+## 2. Problems found in the Stage 1 code
+
+### Will break the switch to Supabase
+
+| # | Problem | Where | Fix | Phase |
+|---|---|---|---|---|
+| 1 | IDs like `session_<micros>`, `tr_…`, `med_…`, `visit_…`, `rx_…` don't fit `uuid` primary keys | Form controllers | Generate UUID v4 on the device (`uuid` package) | 0 |
+| 2 | App's own `AuthException` clashes with `supabase_flutter`'s `AuthException` | `auth_repository.dart` | Rename to `AuthFailure` | 0 |
+| 3 | `PhotoSessionRepository.treatmentStartDate` is a sync getter; it can't wait for a query | Photo session form controller | Make it `Future<DateTime> fetchTreatmentStartDate()` | 0 |
+| 4 | `INTERNET` permission only in the debug manifest; release builds can't reach the network | `android/app/src/main/AndroidManifest.xml` | Add the permission | 0 |
+| 5 | `toIso8601String()` on local dates can shift a Postgres `date` by a day | All date fields | Write `yyyy-MM-dd`, read back as a local date | 0 |
+
+### Gaps in the original plan
+
+| # | Gap | Fix | Phase |
+|---|---|---|---|
+| 6 | Signed URLs in the model change on every fetch, so images download again; they expire after 1 h; saving must map URLs back to paths | Keep the **storage path** in the model; resolve it to a URL when displaying, with an image provider cached by path | 6 |
+| 7 | Sample photos/prescriptions are `assets/...` paths, which can't be uploaded | Hide sample pickers in release builds, or upload asset bytes | 6, 7 |
+| 8 | Fixed name `<category>.jpg`: replacing writes the same path (stale caches); extension may be wrong | Name objects `<uuid>.<ext>` | 6 |
+| 9 | With email confirmation on, `signUp` returns no session but the app goes to the shell; no forgot-password flow | Add a "check your email" result; add password reset | 3 |
+| 10 | Permanent repositories keep caches after logout; tests would call Supabase through the root binding | Clear caches on auth change; `HairTrackApp` accepts its root binding | 0, 3 |
+| 11 | Every save triggers about 5–8 full network fetches (Reports alone runs 5) | In-memory cache per Supabase repository; fetch returns cache unless forced | 5 |
+| 12 | No in-app account deletion (App Store guideline 5.1.1(v)); health data needs a privacy policy | Edge Function with the service role key | 8 |
+| 13 | Schema details | `on_auth_user_created` with `SECURITY DEFINER` and `SET search_path = ''`; compute `reminder_schedule_label`/`next_reminder_date` in the app; decide whether `week_number` is stored or derived; optional `treatment_id` FK on `medication_logs`; apply the saved theme at launch | 2, 4 |
+
+---
+
+## 3. Phases
+
+Order goes from simple to hard: the first plain CRUD table sets the repository pattern before the media-heavy features.
+
+### Phase 0 – Prep refactor (no backend) ✅
+
+- [x] Add `uuid`; central `IdGenerator`; replace all client-side ID formats.
+- [x] Rename `AuthException` → `AuthFailure`.
+- [x] Replace the `treatmentStartDate` getter with `fetchTreatmentStartDate()`.
+- [x] Add `INTERNET` permission to the main Android manifest.
+- [x] Date helpers for Postgres `date` columns (`DbDate`).
+- [x] Row mappers (`toRow` / `fromRow`) for profile, treatment, medication log, doctor visit + attachments, photo session + photos, with unit tests.
+- [x] `HairTrackApp` accepts its root binding so tests stay local.
+
+**Done when:** `flutter analyze` clean and all tests pass, with the app behaving the same as before.
+
+### Phase 1 – Supabase setup ⬜
+
+- Add `supabase_flutter`.
+- `lib/core/config/supabase_config.dart` reading `SUPABASE_URL` / `SUPABASE_ANON_KEY` via `String.fromEnvironment`; run with `--dart-define-from-file=.env.json`; add `.env.json` to `.gitignore` and commit an `.env.example.json`.
+- `supabase init` → `supabase/` folder with `migrations/`.
+- `await Supabase.initialize(...)` in `main.dart`; register `SupabaseClient` in a `SupabaseInitialBinding`.
+
+**Needs from the team:** project URL, anon/publishable key, whether email confirmation is on.
+
+### Phase 2 – Schema migrations & RLS ⬜
+
+- Tables from section 2.2 of the original plan, with the changes from gap #13.
+- `set_updated_at` trigger, composite indexes, RLS on all 7 tables.
+
+### Phase 3 – Auth ⬜
+
+- `SupabaseAuthRepository` (sign in, sign up with a "confirm email" result, sign out, auth state stream, password reset).
+- Start screen chosen from `currentSession`; redirect to login on sign-out or expired session.
+- Clear all repository caches on auth change. Demo login only in debug builds.
+
+### Phase 4 – Profile & Settings ⬜
+
+- `SupabaseSettingsRepository` on `profiles`.
+- Apply the saved `theme_preference` at launch (`app.dart` currently hard-codes light).
+
+### Phase 5 – Treatments & Medication logs ⬜
+
+- `SupabaseTreatmentRepository`, `SupabaseMedicationRepository`.
+- Set the shared pattern: in-memory cache, `changes` stream emitted after mutations, error mapping.
+
+### Phase 6 – Storage & Photo sessions ⬜
+
+- `hair-photos` private bucket + storage RLS (path prefix = `auth.uid()`).
+- `SupabaseStorageService` (upload, batch signed URLs with cache, delete).
+- `AppSessionImage` resolves storage paths to signed URLs; cache keyed by path.
+- `SupabasePhotoSessionRepository` with upload/delete diffing; objects named `<uid>/<session_id>/<uuid>.<ext>`.
+- `SupabaseDashboardRepository` (built from the settings and photo repositories); Comparison works through the same repository.
+
+### Phase 7 – Doctor visits & prescriptions ⬜
+
+- `prescriptions` private bucket + storage RLS.
+- `SupabaseDoctorVisitRepository` with attachment upload/cleanup.
+- Remote PDF preview: download to a temp file, then open or print.
+
+### Phase 8 – Reports & hardening ⬜
+
+- `ReportPdfGenerator._loadImage` downloads remote images.
+- `api_error_mapper.dart` for `AuthException`, `PostgrestException`, `StorageException`, `SocketException`, `TimeoutException`.
+- Delete uploaded files if the database write fails; safe retry from forms.
+- Account deletion Edge Function.
+- Two-account RLS test (user A cannot read, change or sign URLs for user B's data).
+- `flutter analyze` and `flutter test` clean.

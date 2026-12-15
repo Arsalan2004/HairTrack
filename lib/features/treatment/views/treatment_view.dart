@@ -106,10 +106,7 @@ class TreatmentView extends GetView<TreatmentController> {
 }
 
 class _SectionSegmentedBar extends StatelessWidget {
-  const _SectionSegmentedBar({
-    required this.selected,
-    required this.onChanged,
-  });
+  const _SectionSegmentedBar({required this.selected, required this.onChanged});
 
   final TreatmentHubSection selected;
   final ValueChanged<TreatmentHubSection> onChanged;
@@ -170,8 +167,9 @@ class _SectionSegmentedBar extends StatelessWidget {
                           color: isSelected
                               ? palette.primary
                               : palette.textSecondary,
-                          fontWeight:
-                              isSelected ? FontWeight.w700 : FontWeight.w500,
+                          fontWeight: isSelected
+                              ? FontWeight.w700
+                              : FontWeight.w500,
                         ),
                       ),
                     ),

@@ -81,7 +81,8 @@ class LoginView extends GetView<LoginController> {
                                 if (text.isEmpty) {
                                   return 'Enter your email address';
                                 }
-                                if (!text.contains('@') || !text.contains('.')) {
+                                if (!text.contains('@') ||
+                                    !text.contains('.')) {
                                   return 'Enter a valid email address';
                                 }
                                 return null;

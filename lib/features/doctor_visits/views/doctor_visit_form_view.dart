@@ -95,8 +95,8 @@ class DoctorVisitFormView extends GetView<DoctorVisitFormController> {
                               textInputAction: TextInputAction.next,
                               validator: (val) =>
                                   (val == null || val.trim().isEmpty)
-                                      ? 'Enter the doctor name'
-                                      : null,
+                                  ? 'Enter the doctor name'
+                                  : null,
                             ),
                             const SizedBox(height: AppSpacing.md),
                             AppTextField(
@@ -132,7 +132,8 @@ class DoctorVisitFormView extends GetView<DoctorVisitFormController> {
                                   : null,
                               onTap: () => _pickNextDate(
                                 context,
-                                nextDate ?? apptDate.add(const Duration(days: 30)),
+                                nextDate ??
+                                    apptDate.add(const Duration(days: 30)),
                               ),
                             ),
                           ],

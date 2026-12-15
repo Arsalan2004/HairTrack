@@ -143,10 +143,7 @@ class TreatmentDetailView extends GetView<TreatmentDetailController> {
     });
   }
 
-  Future<void> _confirmDelete(
-    BuildContext context,
-    TreatmentModel item,
-  ) async {
+  Future<void> _confirmDelete(BuildContext context, TreatmentModel item) async {
     final confirmed = await showAppConfirmDialog(
       context,
       title: 'Delete ${item.name}?',
@@ -159,10 +156,7 @@ class TreatmentDetailView extends GetView<TreatmentDetailController> {
 }
 
 class _DetailFieldRow extends StatelessWidget {
-  const _DetailFieldRow({
-    required this.label,
-    required this.value,
-  });
+  const _DetailFieldRow({required this.label, required this.value});
 
   final String label;
   final String value;

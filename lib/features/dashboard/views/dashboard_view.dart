@@ -110,7 +110,7 @@ class DashboardView extends GetView<DashboardController> {
                         greeting: controller.greetingTitle,
                         subtitle: latest != null
                             ? 'Latest check-in: Week ${latest.weekNumber} · '
-                                '${DateFormatter.formatMedium(latest.date)}'
+                                  '${DateFormatter.formatMedium(latest.date)}'
                             : 'Start your weekly photo routine today.',
                         statusLabel: latest != null
                             ? 'Week ${latest.weekNumber}'
@@ -130,12 +130,12 @@ class DashboardView extends GetView<DashboardController> {
                           onViewAllPhotos: controller.openPhotoTimeline,
                           onPhotoTap: (category, imagePath) =>
                               _showPhotoPreviewDialog(
-                            context,
-                            category: category,
-                            imagePath: imagePath,
-                            weekNumber: latest.weekNumber,
-                            date: latest.date,
-                          ),
+                                context,
+                                category: category,
+                                imagePath: imagePath,
+                                weekNumber: latest.weekNumber,
+                                date: latest.date,
+                              ),
                         )
                       else
                         DashboardEmptyState(

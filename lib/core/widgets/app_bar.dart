@@ -22,7 +22,8 @@ class HairTrackAppBar extends StatelessWidget implements PreferredSizeWidget {
   final bool automaticallyImplyLeading;
 
   @override
-  Size get preferredSize => Size.fromHeight(subtitle != null ? 68 : kToolbarHeight);
+  Size get preferredSize =>
+      Size.fromHeight(subtitle != null ? 68 : kToolbarHeight);
 
   @override
   Widget build(BuildContext context) {

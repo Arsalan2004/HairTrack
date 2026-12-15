@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 
 import '../../data/models/doctor_visit_model.dart';
 import 'photo_picker_service.dart';
+import '../utils/id_generator.dart';
 
 /// Abstraction for picking local prescription files (images or PDFs).
 abstract class PrescriptionPickerService {
@@ -14,19 +15,15 @@ abstract class PrescriptionPickerService {
 
 /// Stage 1 local prescription picker using `image_picker` and `file_selector`.
 class DevicePrescriptionPickerService implements PrescriptionPickerService {
-  DevicePrescriptionPickerService({
-    PhotoPickerService? photoPickerService,
-  }) : _photoPickerService = photoPickerService ?? DevicePhotoPickerService();
+  DevicePrescriptionPickerService({PhotoPickerService? photoPickerService})
+    : _photoPickerService = photoPickerService ?? DevicePhotoPickerService();
 
   final PhotoPickerService _photoPickerService;
 
   static const XTypeGroup _acceptedFiles = XTypeGroup(
     label: 'PDF or Image',
     extensions: ['pdf', 'jpg', 'jpeg', 'png', 'heic', 'webp'],
-    uniformTypeIdentifiers: [
-      'com.adobe.pdf',
-      'public.image',
-    ],
+    uniformTypeIdentifiers: ['com.adobe.pdf', 'public.image'],
   );
 
   @override
@@ -79,13 +76,14 @@ class DevicePrescriptionPickerService implements PrescriptionPickerService {
         : (segments.isNotEmpty ? segments.last : 'prescription');
 
     final lower = rawName.toLowerCase();
-    final type = forcedType ??
+    final type =
+        forcedType ??
         (lower.endsWith('.pdf')
             ? PrescriptionFileType.pdf
             : PrescriptionFileType.image);
 
     return PrescriptionAttachment(
-      id: 'rx_${DateTime.now().microsecondsSinceEpoch}',
+      id: IdGenerator.newId(),
       path: path,
       fileName: rawName,
       type: type,

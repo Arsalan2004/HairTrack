@@ -192,10 +192,12 @@ class ComparisonController extends GetxController {
       return;
     }
 
-    final currentBeforeIdx =
-        eligible.indexWhere((s) => s.id == beforeSessionId.value);
-    final currentAfterIdx =
-        eligible.indexWhere((s) => s.id == afterSessionId.value);
+    final currentBeforeIdx = eligible.indexWhere(
+      (s) => s.id == beforeSessionId.value,
+    );
+    final currentAfterIdx = eligible.indexWhere(
+      (s) => s.id == afterSessionId.value,
+    );
 
     if (currentBeforeIdx >= 0 &&
         currentAfterIdx > currentBeforeIdx &&

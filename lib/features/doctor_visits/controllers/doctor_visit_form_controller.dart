@@ -6,6 +6,7 @@ import '../../../core/services/prescription_picker_service.dart';
 import '../../../core/utils/app_feedback.dart';
 import '../../../data/models/doctor_visit_model.dart';
 import '../../../data/repositories/doctor_visit_repository.dart';
+import '../../../core/utils/id_generator.dart';
 
 /// Handles adding or editing a doctor appointment and its local prescription files.
 class DoctorVisitFormController extends GetxController {
@@ -59,12 +60,15 @@ class DoctorVisitFormController extends GetxController {
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
 
-    doctorNameController =
-        TextEditingController(text: existing?.doctorName ?? '');
-    observationsController =
-        TextEditingController(text: existing?.observations ?? '');
-    instructionsController =
-        TextEditingController(text: existing?.doctorInstructions ?? '');
+    doctorNameController = TextEditingController(
+      text: existing?.doctorName ?? '',
+    );
+    observationsController = TextEditingController(
+      text: existing?.observations ?? '',
+    );
+    instructionsController = TextEditingController(
+      text: existing?.doctorInstructions ?? '',
+    );
     notesController = TextEditingController(text: existing?.notes ?? '');
 
     appointmentDate = (existing?.appointmentDate ?? today).obs;
@@ -137,7 +141,7 @@ class DoctorVisitFormController extends GetxController {
   void addSamplePrescription(PrescriptionAttachment sample) {
     prescriptions.add(
       PrescriptionAttachment(
-        id: 'rx_${DateTime.now().microsecondsSinceEpoch}',
+        id: IdGenerator.newId(),
         path: sample.path,
         fileName: sample.fileName,
         type: sample.type,
@@ -165,8 +169,7 @@ class DoctorVisitFormController extends GetxController {
     isSaving.value = true;
     try {
       final model = DoctorVisitModel(
-        id: initialVisit?.id ??
-            'visit_${DateTime.now().microsecondsSinceEpoch}',
+        id: initialVisit?.id ?? IdGenerator.newId(),
         appointmentDate: appointmentDate.value,
         doctorName: doctorNameController.text.trim(),
         observations: observationsController.text.trim(),
@@ -184,8 +187,7 @@ class DoctorVisitFormController extends GetxController {
       );
       return true;
     } catch (_) {
-      validationError.value =
-          'Could not save appointment. Please try again.';
+      validationError.value = 'Could not save appointment. Please try again.';
       return false;
     } finally {
       isSaving.value = false;

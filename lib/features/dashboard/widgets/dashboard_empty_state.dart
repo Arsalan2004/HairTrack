@@ -5,10 +5,7 @@ import '../../../core/widgets/app_state_view.dart';
 
 /// Meaningful empty state shown on the Dashboard when no sessions exist yet.
 class DashboardEmptyState extends StatelessWidget {
-  const DashboardEmptyState({
-    super.key,
-    required this.onAddFirstSession,
-  });
+  const DashboardEmptyState({super.key, required this.onAddFirstSession});
 
   final VoidCallback onAddFirstSession;
 

@@ -99,20 +99,14 @@ class SectionPlaceholderView extends StatelessWidget {
                                     ),
                                   ),
                                   const SizedBox(height: AppSpacing.xs),
-                                  Text(
-                                    title,
-                                    style: AppTypography.titleLarge,
-                                  ),
+                                  Text(title, style: AppTypography.titleLarge),
                                 ],
                               ),
                             ),
                           ],
                         ),
                         const SizedBox(height: AppSpacing.md),
-                        Text(
-                          description,
-                          style: AppTypography.bodyMedium,
-                        ),
+                        Text(description, style: AppTypography.bodyMedium),
                         const SizedBox(height: AppSpacing.md),
                         const Divider(),
                         const SizedBox(height: AppSpacing.md),
@@ -123,7 +117,9 @@ class SectionPlaceholderView extends StatelessWidget {
                         const SizedBox(height: AppSpacing.sm),
                         ...plannedItems.map(
                           (item) => Padding(
-                            padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+                            padding: const EdgeInsets.only(
+                              bottom: AppSpacing.xs,
+                            ),
                             child: Row(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [

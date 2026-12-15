@@ -10,10 +10,7 @@ import '../../../data/repositories/settings_repository.dart';
 
 /// Manages local profile, tracking start date, reminder, theme, and logout actions.
 class SettingsController extends GetxController {
-  SettingsController(
-    this._repository, {
-    this.authRepository,
-  });
+  SettingsController(this._repository, {this.authRepository});
 
   final SettingsRepository _repository;
   final AuthRepository? authRepository;

@@ -70,10 +70,7 @@ class PhotoPickerSheet extends StatelessWidget {
                   color: palette.primaryContainer,
                   borderRadius: AppRadius.mdAll,
                 ),
-                child: Icon(
-                  Icons.camera_alt_outlined,
-                  color: palette.primary,
-                ),
+                child: Icon(Icons.camera_alt_outlined, color: palette.primary),
               ),
               title: const Text(
                 'Take Photo with Camera',

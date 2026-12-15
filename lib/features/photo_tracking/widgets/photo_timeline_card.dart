@@ -82,8 +82,14 @@ class PhotoTimelineCard extends StatelessWidget {
                   }
                 },
                 itemBuilder: (context) => [
-                  const PopupMenuItem(value: 'open', child: Text('View details')),
-                  const PopupMenuItem(value: 'edit', child: Text('Edit session')),
+                  const PopupMenuItem(
+                    value: 'open',
+                    child: Text('View details'),
+                  ),
+                  const PopupMenuItem(
+                    value: 'edit',
+                    child: Text('Edit session'),
+                  ),
                   PopupMenuItem(
                     value: 'delete',
                     child: Text(
@@ -149,7 +155,8 @@ class PhotoTimelineCard extends StatelessWidget {
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
                 itemCount: available.length,
-                separatorBuilder: (_, _) => const SizedBox(width: AppSpacing.xs),
+                separatorBuilder: (_, _) =>
+                    const SizedBox(width: AppSpacing.xs),
                 itemBuilder: (context, index) {
                   final category = available[index];
                   final path = session.photos[category]!;

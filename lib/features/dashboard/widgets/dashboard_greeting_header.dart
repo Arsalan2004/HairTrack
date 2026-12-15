@@ -52,11 +52,7 @@ class DashboardGreetingHeader extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(
-                Icons.verified_outlined,
-                size: 15,
-                color: palette.primary,
-              ),
+              Icon(Icons.verified_outlined, size: 15, color: palette.primary),
               const SizedBox(width: AppSpacing.xxs),
               Text(
                 statusLabel,

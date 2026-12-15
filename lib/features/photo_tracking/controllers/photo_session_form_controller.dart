@@ -6,6 +6,7 @@ import '../../../core/utils/app_feedback.dart';
 import '../../../data/models/photo_category.dart';
 import '../../../data/models/photo_session_model.dart';
 import '../../../data/repositories/photo_session_repository.dart';
+import '../../../core/utils/id_generator.dart';
 
 /// Handles creating and editing a weekly photo session locally in memory.
 class PhotoSessionFormController extends GetxController {
@@ -63,6 +64,7 @@ class PhotoSessionFormController extends GetxController {
       selectedPhotos.assignAll(initialSession!.photos);
     }
     notesController = TextEditingController(text: initialSession?.notes ?? '');
+    _loadTreatmentStartDate().ignore();
   }
 
   @override
@@ -71,8 +73,22 @@ class PhotoSessionFormController extends GetxController {
     super.onClose();
   }
 
+  /// Treatment start date, loaded from the repository in [onInit].
+  final Rxn<DateTime> treatmentStartDate = Rxn<DateTime>();
+
+  Future<DateTime> _loadTreatmentStartDate() async {
+    final cached = treatmentStartDate.value;
+    if (cached != null) return cached;
+    final start = await _repository.fetchTreatmentStartDate();
+    if (!isClosed) treatmentStartDate.value = start;
+    return start;
+  }
+
+  /// Week number for [selectedDate]. Until the start date has loaded, falls
+  /// back to the edited session's week (or week 1).
   int get computedWeekNumber {
-    final start = _repository.treatmentStartDate;
+    final start = treatmentStartDate.value;
+    if (start == null) return initialSession?.weekNumber ?? 1;
     final startDay = DateTime(start.year, start.month, start.day);
     final chosen = selectedDate.value;
     final chosenDay = DateTime(chosen.year, chosen.month, chosen.day);
@@ -125,9 +141,9 @@ class PhotoSessionFormController extends GetxController {
     validationError.value = null;
     isSaving.value = true;
     try {
+      await _loadTreatmentStartDate();
       final session = PhotoSessionModel(
-        id: initialSession?.id ??
-            'session_${DateTime.now().microsecondsSinceEpoch}',
+        id: initialSession?.id ?? IdGenerator.newId(),
         date: selectedDate.value,
         weekNumber: computedWeekNumber,
         photos: Map<PhotoCategory, String>.from(selectedPhotos),

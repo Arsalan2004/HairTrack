@@ -5,12 +5,7 @@ import '../../app/theme/app_spacing.dart';
 import '../../app/theme/app_typography.dart';
 
 /// Visual hierarchy options for [AppButton].
-enum AppButtonVariant {
-  primary,
-  tonal,
-  outlined,
-  text,
-}
+enum AppButtonVariant { primary, tonal, outlined, text }
 
 /// Reusable Material 3 button supporting loading state, icons, and variants.
 class AppButton extends StatelessWidget {
@@ -59,43 +54,39 @@ class AppButton extends StatelessWidget {
           const SizedBox(width: AppSpacing.xs),
         ],
         Flexible(
-          child: Text(
-            label,
-            overflow: TextOverflow.ellipsis,
-            maxLines: 1,
-          ),
+          child: Text(label, overflow: TextOverflow.ellipsis, maxLines: 1),
         ),
       ],
     );
 
     final button = switch (variant) {
       AppButtonVariant.primary => ElevatedButton(
-          onPressed: effectiveOnPressed,
-          child: content,
-        ),
+        onPressed: effectiveOnPressed,
+        child: content,
+      ),
       AppButtonVariant.tonal => FilledButton.tonal(
-          onPressed: effectiveOnPressed,
-          style: FilledButton.styleFrom(
-            backgroundColor: palette.primaryContainer,
-            foregroundColor: palette.onPrimaryContainer,
-            minimumSize: const Size(0, 48),
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.lg,
-              vertical: AppSpacing.sm,
-            ),
-            shape: RoundedRectangleBorder(borderRadius: AppRadius.mdAll),
-            textStyle: AppTypography.labelLarge,
+        onPressed: effectiveOnPressed,
+        style: FilledButton.styleFrom(
+          backgroundColor: palette.primaryContainer,
+          foregroundColor: palette.onPrimaryContainer,
+          minimumSize: const Size(0, 48),
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.lg,
+            vertical: AppSpacing.sm,
           ),
-          child: content,
+          shape: RoundedRectangleBorder(borderRadius: AppRadius.mdAll),
+          textStyle: AppTypography.labelLarge,
         ),
+        child: content,
+      ),
       AppButtonVariant.outlined => OutlinedButton(
-          onPressed: effectiveOnPressed,
-          child: content,
-        ),
+        onPressed: effectiveOnPressed,
+        child: content,
+      ),
       AppButtonVariant.text => TextButton(
-          onPressed: effectiveOnPressed,
-          child: content,
-        ),
+        onPressed: effectiveOnPressed,
+        child: content,
+      ),
     };
 
     if (!isFullWidth) return button;

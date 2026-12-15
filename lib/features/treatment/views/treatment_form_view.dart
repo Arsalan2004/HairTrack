@@ -82,8 +82,8 @@ class TreatmentFormView extends GetView<TreatmentFormController> {
                               textInputAction: TextInputAction.next,
                               validator: (val) =>
                                   (val == null || val.trim().isEmpty)
-                                      ? 'Enter a treatment name'
-                                      : null,
+                                  ? 'Enter a treatment name'
+                                  : null,
                             ),
                             const SizedBox(height: AppSpacing.md),
                             AppTextField(
@@ -93,8 +93,8 @@ class TreatmentFormView extends GetView<TreatmentFormController> {
                               textInputAction: TextInputAction.next,
                               validator: (val) =>
                                   (val == null || val.trim().isEmpty)
-                                      ? 'Enter the dosage'
-                                      : null,
+                                  ? 'Enter the dosage'
+                                  : null,
                             ),
                             const SizedBox(height: AppSpacing.md),
                             AppTextField(
@@ -104,8 +104,8 @@ class TreatmentFormView extends GetView<TreatmentFormController> {
                               textInputAction: TextInputAction.next,
                               validator: (val) =>
                                   (val == null || val.trim().isEmpty)
-                                      ? 'Enter the frequency'
-                                      : null,
+                                  ? 'Enter the frequency'
+                                  : null,
                             ),
                           ],
                         ),
@@ -176,7 +176,9 @@ class TreatmentFormView extends GetView<TreatmentFormController> {
       text: DateFormatter.formatMedium(start),
     );
     final endCtrl = TextEditingController(
-      text: end == null ? 'Ongoing (No end date)' : DateFormatter.formatMedium(end),
+      text: end == null
+          ? 'Ongoing (No end date)'
+          : DateFormatter.formatMedium(end),
     );
 
     return AppCard(

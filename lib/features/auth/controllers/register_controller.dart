@@ -56,7 +56,7 @@ class RegisterController extends GetxController {
       Get.offAllNamed<void>(AppRoutes.shell);
       AppFeedback.showMessage('Welcome to HairTrack, ${user.name}!');
       return true;
-    } on AuthException catch (error) {
+    } on AuthFailure catch (error) {
       errorMessage.value = error.message;
       return false;
     } catch (_) {

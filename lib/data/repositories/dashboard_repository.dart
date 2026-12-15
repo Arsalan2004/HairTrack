@@ -6,10 +6,7 @@ import '../models/user_profile_model.dart';
 
 /// Aggregated summary payload consumed by the Dashboard.
 class DashboardSummary {
-  const DashboardSummary({
-    required this.profile,
-    required this.sessions,
-  });
+  const DashboardSummary({required this.profile, required this.sessions});
 
   final UserProfileModel profile;
   final List<PhotoSessionModel> sessions;
@@ -41,19 +38,16 @@ class LocalDashboardRepository implements DashboardRepository {
   Future<DashboardSummary> fetchDashboardSummary() async {
     final sorted = List<PhotoSessionModel>.from(_store.sessions)
       ..sort((a, b) => b.date.compareTo(a.date));
-    return DashboardSummary(
-      profile: _store.profile.value,
-      sessions: sorted,
-    );
+    return DashboardSummary(profile: _store.profile.value, sessions: sorted);
   }
 
   @override
   Stream<void> get changes => Stream<void>.multi((controller) {
-        final s1 = _store.sessions.stream.listen((_) => controller.add(null));
-        final s2 = _store.profile.stream.listen((_) => controller.add(null));
-        controller.onCancel = () {
-          s1.cancel();
-          s2.cancel();
-        };
-      });
+    final s1 = _store.sessions.stream.listen((_) => controller.add(null));
+    final s2 = _store.profile.stream.listen((_) => controller.add(null));
+    controller.onCancel = () {
+      s1.cancel();
+      s2.cancel();
+    };
+  });
 }

@@ -9,10 +9,7 @@ import '../../../data/repositories/doctor_visit_repository.dart';
 
 /// Displays full details of a doctor appointment and stays synced with edits.
 class DoctorVisitDetailController extends GetxController {
-  DoctorVisitDetailController(
-    this._repository, {
-    required this.initialVisit,
-  });
+  DoctorVisitDetailController(this._repository, {required this.initialVisit});
 
   final DoctorVisitRepository _repository;
   final DoctorVisitModel initialVisit;

@@ -50,10 +50,7 @@ class DeviceReportExportService implements ReportExportService {
   @override
   Future<void> printPdf(Uint8List bytes, String title) async {
     try {
-      await Printing.layoutPdf(
-        name: title,
-        onLayout: (_) async => bytes,
-      );
+      await Printing.layoutPdf(name: title, onLayout: (_) async => bytes);
     } catch (error) {
       debugPrint('ReportExportService.printPdf error: $error');
       throw const ReportExportException(

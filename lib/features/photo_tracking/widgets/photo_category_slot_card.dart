@@ -88,10 +88,7 @@ class PhotoCategorySlotCard extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(height: AppSpacing.xs),
-                          Text(
-                            category.label,
-                            style: AppTypography.titleSmall,
-                          ),
+                          Text(category.label, style: AppTypography.titleSmall),
                           const SizedBox(height: 2),
                           Text(
                             'Tap to add',

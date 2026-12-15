@@ -56,10 +56,10 @@ class MedicationController extends GetxController {
   }
 
   List<MedicationLogModel> get filteredLogs => switch (filter.value) {
-        MedicationLogFilter.all => logs.toList(),
-        MedicationLogFilter.taken => logs.where((l) => l.isTaken).toList(),
-        MedicationLogFilter.missed => logs.where((l) => !l.isTaken).toList(),
-      };
+    MedicationLogFilter.all => logs.toList(),
+    MedicationLogFilter.taken => logs.where((l) => l.isTaken).toList(),
+    MedicationLogFilter.missed => logs.where((l) => !l.isTaken).toList(),
+  };
 
   Future<void> loadLogs({bool silent = false}) async {
     if (!silent) {
@@ -70,8 +70,7 @@ class MedicationController extends GetxController {
       final fetched = await _repository.fetchLogs();
       logs.assignAll(fetched);
     } catch (_) {
-      errorMessage.value =
-          'Could not load medication logs. Please try again.';
+      errorMessage.value = 'Could not load medication logs. Please try again.';
     } finally {
       isLoading.value = false;
     }
@@ -90,8 +89,9 @@ class MedicationController extends GetxController {
   }
 
   Future<void> toggleStatus(MedicationLogModel log) async {
-    final nextStatus =
-        log.isTaken ? MedicationStatus.missed : MedicationStatus.taken;
+    final nextStatus = log.isTaken
+        ? MedicationStatus.missed
+        : MedicationStatus.taken;
     final updated = log.copyWith(status: nextStatus);
     await _repository.saveLog(updated);
     AppFeedback.showMessage(

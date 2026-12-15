@@ -156,10 +156,8 @@ class PhotoTimelineView extends GetView<PhotoTimelineController> {
     final available = session.availableCategories;
     final items = available
         .map(
-          (cat) => ViewerPhotoItem(
-            category: cat,
-            imagePath: session.photos[cat]!,
-          ),
+          (cat) =>
+              ViewerPhotoItem(category: cat, imagePath: session.photos[cat]!),
         )
         .toList();
     final initialIndex = available.indexOf(tappedCategory);

@@ -8,10 +8,7 @@ import 'app_session_image.dart';
 
 /// Photo entry passed into [showAppPhotoViewerDialog].
 class ViewerPhotoItem {
-  const ViewerPhotoItem({
-    required this.category,
-    required this.imagePath,
-  });
+  const ViewerPhotoItem({required this.category, required this.imagePath});
 
   final PhotoCategory category;
   final String imagePath;

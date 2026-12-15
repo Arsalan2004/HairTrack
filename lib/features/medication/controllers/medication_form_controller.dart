@@ -5,6 +5,7 @@ import '../../../core/utils/app_feedback.dart';
 import '../../../data/models/medication_log_model.dart';
 import '../../../data/repositories/medication_repository.dart';
 import '../../../data/repositories/treatment_repository.dart';
+import '../../../core/utils/id_generator.dart';
 
 /// Handles adding or editing a medication intake log locally in memory.
 class MedicationFormController extends GetxController {
@@ -82,7 +83,7 @@ class MedicationFormController extends GetxController {
     isSaving.value = true;
     try {
       final model = MedicationLogModel(
-        id: initialLog?.id ?? 'med_${DateTime.now().microsecondsSinceEpoch}',
+        id: initialLog?.id ?? IdGenerator.newId(),
         medicationName: medicationNameController.text.trim(),
         date: selectedDate.value,
         status: status.value,

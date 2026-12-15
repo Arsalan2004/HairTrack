@@ -28,9 +28,7 @@ class ReportsBinding extends Bindings {
       Get.lazyPut<TreatmentRepository>(() => LocalTreatmentRepository(store));
     }
     if (!Get.isRegistered<MedicationRepository>()) {
-      Get.lazyPut<MedicationRepository>(
-        () => LocalMedicationRepository(store),
-      );
+      Get.lazyPut<MedicationRepository>(() => LocalMedicationRepository(store));
     }
     if (!Get.isRegistered<DoctorVisitRepository>()) {
       Get.lazyPut<DoctorVisitRepository>(

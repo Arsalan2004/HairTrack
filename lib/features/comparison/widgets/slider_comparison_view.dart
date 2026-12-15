@@ -97,7 +97,8 @@ class SliderComparisonView extends StatelessWidget {
                               top: AppSpacing.sm,
                               left: AppSpacing.sm,
                               child: _OverlayDateChip(
-                                label: 'BEFORE · Wk ${beforeSession.weekNumber}',
+                                label:
+                                    'BEFORE · Wk ${beforeSession.weekNumber}',
                               ),
                             ),
                             Positioned(
@@ -199,10 +200,7 @@ class _HorizontalSplitClipper extends CustomClipper<Rect> {
 }
 
 class _OverlayDateChip extends StatelessWidget {
-  const _OverlayDateChip({
-    required this.label,
-    this.isPrimary = false,
-  });
+  const _OverlayDateChip({required this.label, this.isPrimary = false});
 
   final String label;
   final bool isPrimary;

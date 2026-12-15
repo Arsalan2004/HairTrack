@@ -2,10 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 
-enum PhotoPickSource {
-  gallery,
-  camera,
-}
+enum PhotoPickSource { gallery, camera }
 
 /// Friendly exception thrown when local image picking fails or is unavailable.
 class PhotoPickerException implements Exception {
@@ -21,7 +18,7 @@ abstract class PhotoPickerService {
 /// Device implementation powered by `image_picker` with no network uploads.
 class DevicePhotoPickerService implements PhotoPickerService {
   DevicePhotoPickerService({ImagePicker? picker})
-      : _picker = picker ?? ImagePicker();
+    : _picker = picker ?? ImagePicker();
 
   final ImagePicker _picker;
 

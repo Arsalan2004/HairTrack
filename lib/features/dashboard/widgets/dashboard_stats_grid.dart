@@ -26,10 +26,7 @@ class DashboardMetricItem {
 
 /// Responsive summary grid showing tracking duration, sessions, start date, and reminder.
 class DashboardStatsGrid extends StatelessWidget {
-  const DashboardStatsGrid({
-    super.key,
-    required this.metrics,
-  });
+  const DashboardStatsGrid({super.key, required this.metrics});
 
   final List<DashboardMetricItem> metrics;
 
@@ -40,7 +37,8 @@ class DashboardStatsGrid extends StatelessWidget {
         final crossAxisCount = constraints.maxWidth >= 680 ? 4 : 2;
         const spacing = AppSpacing.sm;
         final totalSpacing = spacing * (crossAxisCount - 1);
-        final itemWidth = (constraints.maxWidth - totalSpacing) / crossAxisCount;
+        final itemWidth =
+            (constraints.maxWidth - totalSpacing) / crossAxisCount;
 
         return Wrap(
           spacing: spacing,

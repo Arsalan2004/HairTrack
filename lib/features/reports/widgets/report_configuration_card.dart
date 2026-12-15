@@ -87,25 +87,28 @@ class ReportConfigurationCard extends StatelessWidget {
             children: ReportRangePreset.values
                 .where((item) => item != ReportRangePreset.custom)
                 .map((item) {
-              final isSelected = preset == item;
-              return ChoiceChip(
-                selected: isSelected,
-                showCheckmark: false,
-                label: Text(item.label),
-                onSelected: (_) => onPresetSelected(item),
-                backgroundColor: palette.surfaceMuted,
-                selectedColor: palette.primaryContainer,
-                side: BorderSide(
-                  color: isSelected ? palette.primary : palette.border,
-                ),
-                labelStyle: AppTypography.labelMedium.copyWith(
-                  color: isSelected
-                      ? palette.onPrimaryContainer
-                      : palette.textPrimary,
-                  fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-                ),
-              );
-            }).toList(),
+                  final isSelected = preset == item;
+                  return ChoiceChip(
+                    selected: isSelected,
+                    showCheckmark: false,
+                    label: Text(item.label),
+                    onSelected: (_) => onPresetSelected(item),
+                    backgroundColor: palette.surfaceMuted,
+                    selectedColor: palette.primaryContainer,
+                    side: BorderSide(
+                      color: isSelected ? palette.primary : palette.border,
+                    ),
+                    labelStyle: AppTypography.labelMedium.copyWith(
+                      color: isSelected
+                          ? palette.onPrimaryContainer
+                          : palette.textPrimary,
+                      fontWeight: isSelected
+                          ? FontWeight.w700
+                          : FontWeight.w500,
+                    ),
+                  );
+                })
+                .toList(),
           ),
           const SizedBox(height: AppSpacing.sm),
           LayoutBuilder(
@@ -206,9 +209,7 @@ class _SectionToggleChip extends StatelessWidget {
       selectedColor: palette.primaryContainer,
       backgroundColor: palette.surfaceMuted,
       checkmarkColor: palette.primary,
-      side: BorderSide(
-        color: selected ? palette.primary : palette.border,
-      ),
+      side: BorderSide(color: selected ? palette.primary : palette.border),
       labelStyle: AppTypography.labelMedium.copyWith(
         color: selected ? palette.onPrimaryContainer : palette.textSecondary,
         fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
