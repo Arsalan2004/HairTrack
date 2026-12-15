@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../app/routes/app_routes.dart';
+import '../../../core/services/theme_preference_service.dart';
 import '../../../core/utils/app_feedback.dart';
 import '../../../data/models/auth_user_model.dart';
 import '../../../data/models/user_profile_model.dart';
@@ -101,11 +102,7 @@ class SettingsController extends GetxController {
 
   void setThemePreference(AppThemePreference pref) {
     themePreference.value = pref;
-    Get.changeThemeMode(switch (pref) {
-      AppThemePreference.light => ThemeMode.light,
-      AppThemePreference.dark => ThemeMode.dark,
-      AppThemePreference.system => ThemeMode.system,
-    });
+    Get.changeThemeMode(ThemePreferenceService.themeModeFor(pref));
   }
 
   String formattedTime(BuildContext context) {
@@ -161,7 +158,7 @@ class SettingsController extends GetxController {
         themePreference: themePreference.value,
       );
       await _repository.saveProfile(updated);
-      AppFeedback.showMessage('Preferences saved locally.');
+      AppFeedback.showMessage('Preferences saved.');
       return true;
     } catch (_) {
       AppFeedback.showMessage('Could not save settings. Please try again.');

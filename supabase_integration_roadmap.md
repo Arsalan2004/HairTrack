@@ -82,7 +82,7 @@ Applied **through the dashboard SQL editor** (no Supabase CLI). Email confirmati
 
 Kept as in the original plan for now: `reminder_schedule_label` / `next_reminder_date` stored, `week_number` stored, no `treatment_id` on `medication_logs`.
 
-### Phase 3 – Auth 🟨
+### Phase 3 – Auth ✅ (forgot password deferred)
 
 - [x] `SupabaseAuthRepository`: sign in, sign up (name in metadata → `profiles` trigger), sign out (works offline; local session cleared first), auth state stream. Supabase errors mapped to readable messages (`mapAuthException`).
 - [x] `AuthRepository.isDemoAvailable`; the demo button is shown only with the local repository.
@@ -90,17 +90,25 @@ Kept as in the original plan for now: `reminder_schedule_label` / `next_reminder
 - [x] `AuthSessionService` returns to login whenever a signed-in session ends (logout, failed refresh, user removed); handles auth stream errors.
 - [x] Tests: user/error mapping, redirect on session end, no redirect at startup, demo button visibility.
 - [ ] Verify on a device: register → row in `profiles`; kill and reopen app → still signed in; logout → login.
-- [ ] Forgot password (needs custom SMTP; see below).
-- [ ] Clear per-user caches on auth change: added with the first cached Supabase repository (Phase 4/5).
+- [ ] ~~Forgot password~~ deferred by decision on 2026-12-15 (needs custom SMTP; see below).
+- [x] Per-user caches: each Supabase repository ties its cache to the signed-in user id and drops it when the user changes (first used in Phase 4).
 
 **Until Phase 4/5:** after a real login, screens other than auth still show the local sample data ("Alex").
 
 **Forgot password needs a decision:** Supabase's built-in email service only delivers to the project's team members and is heavily rate-limited, so reset emails will not reach real users without custom SMTP (e.g. Resend, SendGrid, Amazon SES). The reset link also needs a deep link into the app, or the email template can send a 6-digit code entered in the app instead (no deep links).
 
-### Phase 4 – Profile & Settings ⬜
+### Phase 4 – Profile & Settings 🟨
 
-- `SupabaseSettingsRepository` on `profiles`.
-- Apply the saved `theme_preference` at launch (`app.dart` currently hard-codes light).
+- [x] `SupabaseSettingsRepository` on `profiles`: in-memory copy per user id (dropped when the user changes), concurrent fetches share one request, missing row created from sign-up metadata, `upsert` on save, `changes` emitted after save, profile name synced to auth metadata.
+- [x] `CombinedDashboardRepository` (replaces `LocalDashboardRepository`): dashboard built from `SettingsRepository` + `PhotoSessionRepository`, so it follows whichever versions are registered. Greeting, tracking duration and next reminder now come from the real profile.
+- [x] `ThemePreferenceService`: applies the saved theme on sign-in / restored session and after saving; resets to light on sign-out. Mapping shared with `SettingsController`.
+- [x] "Preferences saved locally." → "Preferences saved."
+- [x] Tests: repository against a fake HTTP backend (mapping, shared request, user switch, missing row, save); theme applied and reset.
+- [ ] Verify on a device: change name/theme/reminder in Settings → row updated in `profiles`; reopen app → theme kept.
+
+**Known until Phase 6:** the photo session form still works out the week number from the *local* sample start date, because photo sessions are still local.
+
+**Limitation:** the profile is cached for the session. A change made on another device shows after the app is restarted.
 
 ### Phase 5 – Treatments & Medication logs ⬜
 

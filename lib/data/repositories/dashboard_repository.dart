@@ -1,8 +1,9 @@
 import 'dart:async';
 
-import '../local/local_hair_track_store.dart';
 import '../models/photo_session_model.dart';
 import '../models/user_profile_model.dart';
+import 'photo_session_repository.dart';
+import 'settings_repository.dart';
 
 /// Aggregated summary payload consumed by the Dashboard.
 class DashboardSummary {
@@ -28,23 +29,40 @@ abstract class DashboardRepository {
   Stream<void> get changes;
 }
 
-/// Stage 1 local repository backed by [LocalHairTrackStore].
-class LocalDashboardRepository implements DashboardRepository {
-  LocalDashboardRepository(this._store);
+/// Builds the dashboard from the settings (profile) and photo session
+/// repositories, so it works with whichever versions are registered (local or
+/// Supabase) and needs no queries of its own.
+class CombinedDashboardRepository implements DashboardRepository {
+  CombinedDashboardRepository({
+    required SettingsRepository settingsRepository,
+    required PhotoSessionRepository photoSessionRepository,
+  }) : _settings = settingsRepository,
+       _photos = photoSessionRepository;
 
-  final LocalHairTrackStore _store;
+  final SettingsRepository _settings;
+  final PhotoSessionRepository _photos;
 
   @override
   Future<DashboardSummary> fetchDashboardSummary() async {
-    final sorted = List<PhotoSessionModel>.from(_store.sessions)
-      ..sort((a, b) => b.date.compareTo(a.date));
-    return DashboardSummary(profile: _store.profile.value, sessions: sorted);
+    final results = await Future.wait<Object>([
+      _settings.fetchProfile(),
+      _photos.fetchSessions(),
+    ]);
+    // Sessions come newest first from the repository; sort anyway so the
+    // "latest session" never depends on an implementation detail.
+    final sessions = List<PhotoSessionModel>.from(
+      results[1] as List<PhotoSessionModel>,
+    )..sort((a, b) => b.date.compareTo(a.date));
+    return DashboardSummary(
+      profile: results[0] as UserProfileModel,
+      sessions: sessions,
+    );
   }
 
   @override
   Stream<void> get changes => Stream<void>.multi((controller) {
-    final s1 = _store.sessions.stream.listen((_) => controller.add(null));
-    final s2 = _store.profile.stream.listen((_) => controller.add(null));
+    final s1 = _settings.changes.listen(controller.add);
+    final s2 = _photos.changes.listen(controller.add);
     controller.onCancel = () {
       s1.cancel();
       s2.cancel();
