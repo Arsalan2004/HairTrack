@@ -69,10 +69,18 @@ Order goes from simple to hard: the first plain CRUD table sets the repository p
 
 **Verified:** Auth health endpoint returns 200 with the publishable key; `flutter analyze` clean; 40/40 tests; debug APK builds with the config.
 
-### Phase 2 – Schema migrations & RLS ⬜
+### Phase 2 – Schema migrations & RLS ✅
 
-- Tables from section 2.2 of the original plan, with the changes from gap #13.
-- `set_updated_at` trigger, composite indexes, RLS on all 7 tables.
+Applied **through the dashboard SQL editor** (no Supabase CLI). Email confirmation is **off**.
+
+- [x] `supabase/migrations/20261215000000_initial_schema.sql`: all 7 tables, `set_updated_at` triggers, indexes, `on_auth_user_created` (`SECURITY DEFINER`, empty `search_path`), RLS with `(select auth.uid())`, `anon` privileges revoked.
+- [x] Child rows (`session_photos`, `prescription_attachments`) use composite foreign keys `(parent_id, user_id)` so they can only point at the same user's parent row.
+- [x] `supabase/checks/phase2_verify.sql`: read-only checks with expected results.
+- [x] Migration applied in the dashboard (2026-12-15).
+- [x] Checked from outside: all 7 tables exist; anonymous `select` and `insert` refused (42501); `handle_new_user` not callable over the API.
+- [ ] Signed-in RLS (own rows only, profile created on sign-up): checked in Phase 3 and by the two-account test in Phase 8.
+
+Kept as in the original plan for now: `reminder_schedule_label` / `next_reminder_date` stored, `week_number` stored, no `treatment_id` on `medication_logs`.
 
 ### Phase 3 – Auth ⬜
 
