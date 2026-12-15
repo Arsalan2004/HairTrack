@@ -71,7 +71,7 @@ Order goes from simple to hard: the first plain CRUD table sets the repository p
 
 ### Phase 2 – Schema migrations & RLS ✅
 
-Applied **through the dashboard SQL editor** (no Supabase CLI). Email confirmation is **off**.
+Applied **through the dashboard SQL editor** (no Supabase CLI). Email confirmation must be **off** (Authentication → Sign In / Providers → Email → Confirm email); on 2026-12-15 it was found still on, which made sign-up hit the built-in mailer's hourly limit.
 
 - [x] `supabase/migrations/20261215000000_initial_schema.sql`: all 7 tables, `set_updated_at` triggers, indexes, `on_auth_user_created` (`SECURITY DEFINER`, empty `search_path`), RLS with `(select auth.uid())`, `anon` privileges revoked.
 - [x] Child rows (`session_photos`, `prescription_attachments`) use composite foreign keys `(parent_id, user_id)` so they can only point at the same user's parent row.
@@ -82,11 +82,20 @@ Applied **through the dashboard SQL editor** (no Supabase CLI). Email confirmati
 
 Kept as in the original plan for now: `reminder_schedule_label` / `next_reminder_date` stored, `week_number` stored, no `treatment_id` on `medication_logs`.
 
-### Phase 3 – Auth ⬜
+### Phase 3 – Auth 🟨
 
-- `SupabaseAuthRepository` (sign in, sign up with a "confirm email" result, sign out, auth state stream, password reset).
-- Start screen chosen from `currentSession`; redirect to login on sign-out or expired session.
-- Clear all repository caches on auth change. Demo login only in debug builds.
+- [x] `SupabaseAuthRepository`: sign in, sign up (name in metadata → `profiles` trigger), sign out (works offline; local session cleared first), auth state stream. Supabase errors mapped to readable messages (`mapAuthException`).
+- [x] `AuthRepository.isDemoAvailable`; the demo button is shown only with the local repository.
+- [x] `main.dart` opens the shell when a saved session exists, otherwise login.
+- [x] `AuthSessionService` returns to login whenever a signed-in session ends (logout, failed refresh, user removed); handles auth stream errors.
+- [x] Tests: user/error mapping, redirect on session end, no redirect at startup, demo button visibility.
+- [ ] Verify on a device: register → row in `profiles`; kill and reopen app → still signed in; logout → login.
+- [ ] Forgot password (needs custom SMTP; see below).
+- [ ] Clear per-user caches on auth change: added with the first cached Supabase repository (Phase 4/5).
+
+**Until Phase 4/5:** after a real login, screens other than auth still show the local sample data ("Alex").
+
+**Forgot password needs a decision:** Supabase's built-in email service only delivers to the project's team members and is heavily rate-limited, so reset emails will not reach real users without custom SMTP (e.g. Resend, SendGrid, Amazon SES). The reset link also needs a deep link into the app, or the email template can send a 6-digit code entered in the app instead (no deep links).
 
 ### Phase 4 – Profile & Settings ⬜
 

@@ -54,12 +54,17 @@ class LoginController extends GetxController {
     }
   }
 
+  /// Only the local in-memory repository has a demo account.
+  bool get isDemoAvailable => _authRepository.isDemoAvailable;
+
   Future<void> signInWithDemoAccount() async {
     errorMessage.value = null;
     isSubmitting.value = true;
     try {
       await _authRepository.signInWithDemo();
       Get.offAllNamed<void>(AppRoutes.shell);
+    } on AuthFailure catch (error) {
+      errorMessage.value = error.message;
     } finally {
       isSubmitting.value = false;
     }

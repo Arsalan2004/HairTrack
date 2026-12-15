@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'app/app.dart';
 import 'app/bindings/supabase_initial_binding.dart';
+import 'app/routes/app_routes.dart';
 import 'core/config/supabase_config.dart';
 
 Future<void> main() async {
@@ -30,5 +31,16 @@ Future<void> main() async {
     publishableKey: SupabaseConfig.publishableKey,
   );
 
-  runApp(HairTrackApp(initialBinding: SupabaseInitialBinding()));
+  // initialize() restores a saved session from device storage, so a user who
+  // has not logged out goes straight to the shell. An expired access token is
+  // refreshed in the background; if that fails, AuthSessionService returns
+  // the user to login.
+  final hasSession = Supabase.instance.client.auth.currentSession != null;
+
+  runApp(
+    HairTrackApp(
+      initialRoute: hasSession ? AppRoutes.shell : AppRoutes.login,
+      initialBinding: SupabaseInitialBinding(),
+    ),
+  );
 }

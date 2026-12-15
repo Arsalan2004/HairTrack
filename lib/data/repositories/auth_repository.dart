@@ -11,10 +11,15 @@ class AuthFailure implements Exception {
   final String message;
 }
 
-/// Abstract authentication contract ready for Stage 2 Supabase Auth swap.
+/// Authentication contract, implemented locally and by Supabase Auth.
 abstract class AuthRepository {
   AuthUserModel? get currentUser;
   Stream<AuthUserModel?> get authStateChanges;
+
+  /// Whether [signInWithDemo] is supported. Only the local in-memory
+  /// repository has a demo account; the login screen hides the button
+  /// otherwise.
+  bool get isDemoAvailable;
 
   Future<AuthUserModel> signIn({
     required String email,
@@ -40,6 +45,9 @@ class LocalAuthRepository implements AuthRepository {
 
   @override
   AuthUserModel? get currentUser => _store.currentUser.value;
+
+  @override
+  bool get isDemoAvailable => true;
 
   @override
   Stream<AuthUserModel?> get authStateChanges => _store.currentUser.stream;

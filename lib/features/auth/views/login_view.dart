@@ -148,16 +148,18 @@ class LoginView extends GetView<LoginController> {
                               isFullWidth: true,
                               onPressed: controller.login,
                             ),
-                            const SizedBox(height: AppSpacing.sm),
-                            AppButton(
-                              label: 'Continue with Demo Account',
-                              icon: Icons.person_outline_rounded,
-                              variant: AppButtonVariant.tonal,
-                              isFullWidth: true,
-                              onPressed: controller.isSubmitting.value
-                                  ? null
-                                  : controller.signInWithDemoAccount,
-                            ),
+                            if (controller.isDemoAvailable) ...[
+                              const SizedBox(height: AppSpacing.sm),
+                              AppButton(
+                                label: 'Continue with Demo Account',
+                                icon: Icons.person_outline_rounded,
+                                variant: AppButtonVariant.tonal,
+                                isFullWidth: true,
+                                onPressed: controller.isSubmitting.value
+                                    ? null
+                                    : controller.signInWithDemoAccount,
+                              ),
+                            ],
                           ],
                         ),
                       ),

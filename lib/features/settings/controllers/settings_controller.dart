@@ -134,7 +134,11 @@ class SettingsController extends GetxController {
 
   Future<void> logout() async {
     await authRepository?.signOut();
-    Get.offAllNamed<void>(AppRoutes.login);
+    // With Supabase, AuthSessionService may already have navigated on the
+    // signed-out event.
+    if (Get.currentRoute != AppRoutes.login) {
+      Get.offAllNamed<void>(AppRoutes.login);
+    }
     AppFeedback.showMessage('Logged out.');
   }
 

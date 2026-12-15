@@ -1,22 +1,37 @@
 import 'package:get/get.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../core/services/auth_session_service.dart';
+import '../../data/repositories/auth_repository.dart';
+import '../../data/repositories/supabase_auth_repository.dart';
 import 'initial_binding.dart';
 
 /// Root binding used when the app runs against Supabase.
 ///
-/// Registers the shared [SupabaseClient]. Supabase repositories are added here
-/// phase by phase; because every feature binding only registers a local
-/// repository when none is registered yet, a repository put here replaces the
-/// local one across the app. Until a feature is migrated it keeps using the
-/// local in-memory store, so the local bindings are still set up.
+/// Registers the shared [SupabaseClient] and the Supabase repositories that
+/// have been migrated so far. Because every feature binding only registers a
+/// local repository when none is registered yet, a repository put here
+/// replaces the local one across the app. Features not migrated yet keep
+/// using the local in-memory store, so the local bindings are still set up.
+///
+/// Migrated: Auth (Phase 3).
 class SupabaseInitialBinding extends Bindings {
   @override
   void dependencies() {
     InitialBinding().dependencies();
 
+    final client = Supabase.instance.client;
     if (!Get.isRegistered<SupabaseClient>()) {
-      Get.put<SupabaseClient>(Supabase.instance.client, permanent: true);
+      Get.put<SupabaseClient>(client, permanent: true);
+    }
+    if (!Get.isRegistered<AuthRepository>()) {
+      Get.put<AuthRepository>(SupabaseAuthRepository(client), permanent: true);
+    }
+    if (!Get.isRegistered<AuthSessionService>()) {
+      Get.put<AuthSessionService>(
+        AuthSessionService(Get.find<AuthRepository>()),
+        permanent: true,
+      );
     }
   }
 }
