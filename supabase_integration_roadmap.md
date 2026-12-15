@@ -58,14 +58,16 @@ Order goes from simple to hard: the first plain CRUD table sets the repository p
 
 **Done when:** `flutter analyze` clean and all tests pass, with the app behaving the same as before.
 
-### Phase 1 – Supabase setup ⬜
+### Phase 1 – Supabase setup ✅
 
-- Add `supabase_flutter`.
-- `lib/core/config/supabase_config.dart` reading `SUPABASE_URL` / `SUPABASE_ANON_KEY` via `String.fromEnvironment`; run with `--dart-define-from-file=.env.json`; add `.env.json` to `.gitignore` and commit an `.env.example.json`.
-- `supabase init` → `supabase/` folder with `migrations/`.
-- `await Supabase.initialize(...)` in `main.dart`; register `SupabaseClient` in a `SupabaseInitialBinding`.
+- [x] Add `supabase_flutter`.
+- [x] `lib/core/config/supabase_config.dart` reads `SUPABASE_URL` / `SUPABASE_PUBLISHABLE_KEY` via `String.fromEnvironment`.
+- [x] `.env.json` (git-ignored) + committed `.env.example.json`; run with `--dart-define-from-file=.env.json`. `.vscode/launch.json` has a Supabase and a local-only launch config.
+- [x] `supabase/migrations/` created by hand (Supabase CLI not installed yet; `supabase init` can be run later without losing it).
+- [x] `main.dart` calls `Supabase.initialize(url, publishableKey)` and uses `SupabaseInitialBinding`, which registers `SupabaseClient` on top of the local bindings. Without config: debug builds run local-only with a warning; release builds stop with an error.
+- [x] `com.apple.security.network.client` entitlement added for macOS.
 
-**Needs from the team:** project URL, anon/publishable key, whether email confirmation is on.
+**Verified:** Auth health endpoint returns 200 with the publishable key; `flutter analyze` clean; 40/40 tests; debug APK builds with the config.
 
 ### Phase 2 – Schema migrations & RLS ⬜
 

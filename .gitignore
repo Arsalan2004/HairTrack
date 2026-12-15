@@ -43,3 +43,10 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Supabase environment (run with --dart-define-from-file=.env.json)
+.env.json
+.env*.json
+!.env.example.json
+supabase/.temp/
+supabase/.branches/
